@@ -1,6 +1,13 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
+import { z } from "zod";
 import type { UserRole } from "@/types/database";
+import { getPublicEnv } from "@/lib/validations/env";
+
+const bearerHeaderSchema = z
+  .string()
+  .regex(/^Bearer\s+\S+$/i, "Format Authorization header harus Bearer <token>.")
+  .transform((val) => val.replace(/^Bearer\s+/i, "").trim());
 
 export interface ApiAuthContext {
   userId: string;
@@ -12,17 +19,19 @@ export interface ApiAuthContext {
 export async function authenticateBearer(
   request: NextRequest
 ): Promise<ApiAuthContext | null> {
-  const authHeader = request.headers.get("authorization");
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const parsedHeader = bearerHeaderSchema.safeParse(
+    request.headers.get("authorization")
+  );
+  if (!parsedHeader.success) {
     return null;
   }
 
-  const token = authHeader.slice(7).trim();
-  if (!token) return null;
+  const token = parsedHeader.data;
+  const env = getPublicEnv();
 
   const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    env.NEXT_PUBLIC_SUPABASE_URL,
+    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
       global: {
         headers: {

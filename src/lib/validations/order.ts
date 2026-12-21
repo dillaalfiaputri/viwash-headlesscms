@@ -27,5 +27,41 @@ export const updateOrderStatusSchema = z.object({
   notes: z.string().max(300, "Catatan maksimal 300 karakter.").optional(),
 });
 
+export const orderIdSchema = z.string().uuid("ID pesanan tidak valid.");
+
+export const orderFilterQuerySchema = z.object({
+  search: z
+    .string()
+    .optional()
+    .transform((v) => v?.trim() ?? ""),
+  status: z
+    .union([orderStatusSchema, z.literal("all"), z.literal("")])
+    .optional()
+    .catch("all")
+    .transform((v) => (!v ? "all" : v)),
+  page: z.coerce.number().int().min(1).optional().catch(1).default(1),
+});
+
+export const orderApiFilterQuerySchema = z.object({
+  search: z
+    .string()
+    .max(60, "Kata kunci pencarian maksimal 60 karakter.")
+    .optional()
+    .transform((v) => v?.trim() ?? ""),
+  status: z
+    .union([orderStatusSchema, z.literal("all"), z.literal("")])
+    .optional()
+    .transform((v) => (!v ? "all" : v)),
+  page: z.coerce
+    .number({ invalid_type_error: "Parameter page harus berupa angka." })
+    .int("Parameter page harus bilangan bulat.")
+    .min(1, "Parameter page minimal 1.")
+    .optional()
+    .default(1),
+});
+
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;
 export type UpdateOrderStatusInput = z.infer<typeof updateOrderStatusSchema>;
+export type OrderFilterQueryInput = z.infer<typeof orderFilterQuerySchema>;
+
+

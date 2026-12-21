@@ -187,9 +187,10 @@ CREATE POLICY "orders_insert_own_or_admin" ON public.orders
   FOR INSERT WITH CHECK (auth.uid() = customer_id OR public.is_admin());
 
 DROP POLICY IF EXISTS "orders_update_admin_or_own" ON public.orders;
-CREATE POLICY "orders_update_admin_or_own" ON public.orders
-  FOR UPDATE USING (public.is_admin() OR auth.uid() = customer_id)
-  WITH CHECK (public.is_admin() OR auth.uid() = customer_id);
+DROP POLICY IF EXISTS "orders_update_admin_only" ON public.orders;
+CREATE POLICY "orders_update_admin_only" ON public.orders
+  FOR UPDATE USING (public.is_admin())
+  WITH CHECK (public.is_admin());
 
 DROP POLICY IF EXISTS "orders_delete_admin" ON public.orders;
 CREATE POLICY "orders_delete_admin" ON public.orders

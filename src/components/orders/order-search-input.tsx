@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 export function OrderSearchInput() {
@@ -10,6 +10,10 @@ export function OrderSearchInput() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [value, setValue] = useState(searchParams.get("search") ?? "");
+
+  useEffect(() => {
+    setValue(searchParams.get("search") ?? "");
+  }, [searchParams]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -39,8 +43,18 @@ export function OrderSearchInput() {
         placeholder="Cari kode pesanan (VW-...)..."
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="pl-9"
+        className="pl-9 pr-8"
       />
+      {value && (
+        <button
+          type="button"
+          onClick={() => setValue("")}
+          aria-label="Bersihkan pencarian"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
     </div>
   );
 }

@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateBearer } from "@/lib/supabase/api-auth";
 import { corsHeaders, problemResponse } from "@/lib/api-error";
-import { updateOrderStatusSchema } from "@/lib/validations/order";
+import {
+  orderIdSchema,
+  updateOrderStatusSchema,
+} from "@/lib/validations/order";
 
 export async function OPTIONS(request: NextRequest) {
   return new NextResponse(null, {
@@ -27,13 +30,23 @@ export async function GET(
   }
 
   const { id } = await context.params;
+  const idParsed = orderIdSchema.safeParse(id);
+  if (!idParsed.success) {
+    return problemResponse(
+      400,
+      "Bad Request",
+      "Format ID pesanan tidak valid (harus UUID).",
+      { id: idParsed.error.flatten().formErrors },
+      origin
+    );
+  }
 
   const { data: order, error } = await auth.supabase
     .from("orders")
     .select(
       "id, order_code, customer_id, service_id, weight_or_qty, total_price, status, notes, due_at, created_at, updated_at, service:services(id, name, unit, price)"
     )
-    .eq("id", id)
+    .eq("id", idParsed.data)
     .single();
 
   if (error || !order) {
@@ -78,7 +91,27 @@ export async function PATCH(
     );
   }
 
+  if (auth.role !== "admin") {
+    return problemResponse(
+      403,
+      "Forbidden",
+      "Hanya admin yang dapat memperbarui status pesanan.",
+      undefined,
+      origin
+    );
+  }
+
   const { id } = await context.params;
+  const idParsed = orderIdSchema.safeParse(id);
+  if (!idParsed.success) {
+    return problemResponse(
+      400,
+      "Bad Request",
+      "Format ID pesanan tidak valid (harus UUID).",
+      { id: idParsed.error.flatten().formErrors },
+      origin
+    );
+  }
 
   let body: unknown;
   try {
@@ -110,7 +143,7 @@ export async function PATCH(
       status: parsed.data.status,
       ...(parsed.data.notes !== undefined ? { notes: parsed.data.notes } : {}),
     })
-    .eq("id", id)
+    .eq("id", idParsed.data)
     .select()
     .single();
 
@@ -157,7 +190,21 @@ export async function DELETE(
   }
 
   const { id } = await context.params;
-  const { error } = await auth.supabase.from("orders").delete().eq("id", id);
+  const idParsed = orderIdSchema.safeParse(id);
+  if (!idParsed.success) {
+    return problemResponse(
+      400,
+      "Bad Request",
+      "Format ID pesanan tidak valid (harus UUID).",
+      { id: idParsed.error.flatten().formErrors },
+      origin
+    );
+  }
+
+  const { error } = await auth.supabase
+    .from("orders")
+    .delete()
+    .eq("id", idParsed.data);
 
   if (error) {
     return problemResponse(

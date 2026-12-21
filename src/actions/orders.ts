@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { ActionState } from "@/lib/action-state";
 import {
   createOrderSchema,
+  orderIdSchema,
   updateOrderStatusSchema,
 } from "@/lib/validations/order";
 import { generateOrderCode } from "@/lib/utils";
@@ -103,6 +104,14 @@ export async function updateOrderStatus(
   orderId: string,
   status: OrderStatus
 ): Promise<ActionState<{ id: string; status: OrderStatus }>> {
+  const idParsed = orderIdSchema.safeParse(orderId);
+  if (!idParsed.success) {
+    return {
+      success: false,
+      message: "ID pesanan tidak valid.",
+    };
+  }
+
   const parsed = updateOrderStatusSchema.safeParse({ status });
   if (!parsed.success) {
     return {
@@ -121,10 +130,23 @@ export async function updateOrderStatus(
     return { success: false, message: "Tidak terautentikasi." };
   }
 
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (profile?.role !== "admin") {
+    return {
+      success: false,
+      message: "Akses ditolak. Hanya admin yang dapat memperbarui status pesanan.",
+    };
+  }
+
   const { error } = await supabase
     .from("orders")
     .update({ status: parsed.data.status })
-    .eq("id", orderId);
+    .eq("id", idParsed.data);
 
   if (error) {
     return {
@@ -134,15 +156,23 @@ export async function updateOrderStatus(
   }
 
   revalidatePath("/dashboard");
-  revalidatePath(`/orders/${orderId}`);
+  revalidatePath(`/orders/${idParsed.data}`);
   return {
     success: true,
     message: "Status pesanan berhasil diperbarui.",
-    data: { id: orderId, status: parsed.data.status },
+    data: { id: idParsed.data, status: parsed.data.status },
   };
 }
 
 export async function deleteOrder(orderId: string): Promise<ActionState> {
+  const idParsed = orderIdSchema.safeParse(orderId);
+  if (!idParsed.success) {
+    return {
+      success: false,
+      message: "ID pesanan tidak valid.",
+    };
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -152,7 +182,23 @@ export async function deleteOrder(orderId: string): Promise<ActionState> {
     return { success: false, message: "Tidak terautentikasi." };
   }
 
-  const { error } = await supabase.from("orders").delete().eq("id", orderId);
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (profile?.role !== "admin") {
+    return {
+      success: false,
+      message: "Akses ditolak. Hanya admin yang dapat menghapus pesanan.",
+    };
+  }
+
+  const { error } = await supabase
+    .from("orders")
+    .delete()
+    .eq("id", idParsed.data);
 
   if (error) {
     return {

@@ -2,7 +2,16 @@
 
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { Github, Mail, KeyRound, Loader2 } from "lucide-react";
+import {
+  Github,
+  Mail,
+  KeyRound,
+  Loader2,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
   signInWithEmail,
@@ -18,7 +27,7 @@ import { Label } from "@/components/ui/label";
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" className="w-full" disabled={pending}>
+    <Button type="submit" className="w-full shadow-xs" disabled={pending}>
       {pending ? (
         <>
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -34,6 +43,7 @@ function SubmitButton({ label }: { label: string }) {
 export function AuthPortal() {
   const [tab, setTab] = useState<"password" | "magic">("password");
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [showPassword, setShowPassword] = useState(false);
   const [oauthLoading, setOauthLoading] = useState(false);
 
   const [loginState, loginAction] = useActionState(
@@ -56,9 +66,9 @@ export function AuthPortal() {
   }
 
   return (
-    <Card>
+    <Card className="border-border/80 shadow-sm">
       <CardContent className="space-y-5 pt-6">
-        {/* Atas: 1-Click GitHub OAuth */}
+        {/* 1-Click GitHub OAuth */}
         <Button
           type="button"
           variant="outline"
@@ -83,12 +93,12 @@ export function AuthPortal() {
           </div>
         </div>
 
-        {/* Bawah: Tab Email & Password vs Magic Link */}
-        <div className="grid grid-cols-2 rounded-lg bg-muted p-1">
+        {/* Tab Email & Password vs Magic Link */}
+        <div className="grid grid-cols-2 rounded-xl bg-muted p-1">
           <button
             type="button"
             onClick={() => setTab("password")}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-medium transition-all cursor-pointer ${
               tab === "password"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -100,7 +110,7 @@ export function AuthPortal() {
           <button
             type="button"
             onClick={() => setTab("magic")}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-medium transition-all cursor-pointer ${
               tab === "magic"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -114,12 +124,13 @@ export function AuthPortal() {
         {tab === "password" ? (
           <form action={loginAction} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Alamat Email</Label>
               <Input
                 id="email"
                 name="email"
                 type="email"
-                placeholder="kasir@viwash.id"
+                autoComplete="email"
+                placeholder="nama@email.com"
                 required
               />
               {loginState.fieldErrors?.email && (
@@ -131,13 +142,35 @@ export function AuthPortal() {
 
             <div className="space-y-1.5">
               <Label htmlFor="password">Kata Sandi</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="Minimal 6 karakter"
-                required
-              />
+              <div className="relative">
+                <Input
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={
+                    mode === "signin" ? "current-password" : "new-password"
+                  }
+                  placeholder="Minimal 6 karakter"
+                  className="pr-10"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={
+                    showPassword
+                      ? "Sembunyikan kata sandi"
+                      : "Tampilkan kata sandi"
+                  }
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
               {loginState.fieldErrors?.password && (
                 <p className="text-xs text-destructive">
                   {loginState.fieldErrors.password[0]}
@@ -146,19 +179,24 @@ export function AuthPortal() {
             </div>
 
             {loginState.message && (
-              <p
-                className={`rounded-md px-3 py-2 text-xs ${
+              <div
+                className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-xs ${
                   loginState.success
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "bg-red-50 text-red-700"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-red-200 bg-red-50 text-red-700"
                 }`}
               >
-                {loginState.message}
-              </p>
+                {loginState.success ? (
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                ) : (
+                  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                )}
+                <span>{loginState.message}</span>
+              </div>
             )}
 
             <SubmitButton
-              label={mode === "signin" ? "Masuk" : "Daftar Akun Baru"}
+              label={mode === "signin" ? "Masuk ke Akun" : "Daftar Akun Baru"}
             />
 
             <p className="text-center text-xs text-muted-foreground">
@@ -168,23 +206,27 @@ export function AuthPortal() {
                 onClick={() =>
                   setMode(mode === "signin" ? "signup" : "signin")
                 }
-                className="font-medium text-primary hover:underline cursor-pointer"
+                className="font-semibold text-primary hover:underline cursor-pointer"
               >
-                {mode === "signin" ? "Daftar" : "Masuk"}
+                {mode === "signin" ? "Daftar sekarang" : "Masuk di sini"}
               </button>
             </p>
           </form>
         ) : (
           <form action={magicAction} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="magic-email">Email</Label>
+              <Label htmlFor="magic-email">Alamat Email</Label>
               <Input
                 id="magic-email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 placeholder="nama@email.com"
                 required
               />
+              <p className="text-[11px] text-muted-foreground">
+                Kami akan mengirimkan tautan masuk sekali klik tanpa kata sandi.
+              </p>
               {magicState.fieldErrors?.email && (
                 <p className="text-xs text-destructive">
                   {magicState.fieldErrors.email[0]}
@@ -193,15 +235,20 @@ export function AuthPortal() {
             </div>
 
             {magicState.message && (
-              <p
-                className={`rounded-md px-3 py-2 text-xs ${
+              <div
+                className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-xs ${
                   magicState.success
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "bg-red-50 text-red-700"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-red-200 bg-red-50 text-red-700"
                 }`}
               >
-                {magicState.message}
-              </p>
+                {magicState.success ? (
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                ) : (
+                  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                )}
+                <span>{magicState.message}</span>
+              </div>
             )}
 
             <SubmitButton label="Kirim Magic Link" />

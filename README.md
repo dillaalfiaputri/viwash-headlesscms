@@ -46,6 +46,23 @@ curl -X POST http://localhost:3000/api/v1/orders \
   -d '{"service_id":"<UUID_SERVICE>","weight_or_qty":3,"notes":"Pisah warna"}'
 ```
 
+## Validasi Skema dengan Zod (`src/lib/validations/`)
+
+Seluruh batas input aplikasi (Environment Variables, Form Server Actions, REST API Payload, URL Params/UUID, dan Query Filter) divalidasi secara ketat menggunakan **Zod**:
+
+- `env.ts` — Validasi environment variables publik & server (`getPublicEnv`, `getServerEnv`).
+- `auth.ts` — Validasi login/register email-sandi, Magic Link, dan query callback OAuth (`authCallbackQuerySchema`).
+- `order.ts` — Validasi pembuatan pesanan (`createOrderSchema`), pembaruan status (`updateOrderStatusSchema`), parameter UUID (`orderIdSchema`), dan filter pencarian/pagination (`orderFilterQuerySchema`).
+- `service.ts` — Validasi pembuatan & pembaruan katalog layanan laundry (`createServiceSchema`, `updateServiceSchema`, `serviceIdSchema`).
+- `tag.ts` — Validasi label pesanan & format warna hex (`createTagSchema`).
+- `profile.ts` — Validasi pembaruan profil pelanggan & peran pengguna (`updateProfileSchema`, `userRoleSchema`).
+- `index.ts` — Barrel export untuk seluruh skema dan tipe hasil inferensi (`z.infer`).
+
+## Hak Akses Berbasis Peran (RBAC)
+
+- **Member (Pelanggan):** Dapat membuat pesanan laundry baru dan memantau progres 5 tahap cucian (*Antri → Dicuci → Setrika → Siap Diambil → Selesai*), tetapi **tidak memiliki akses** untuk mengubah status maupun menghapus pesanan (baik di UI, Server Actions, REST API `PATCH`/`DELETE`, maupun Supabase RLS).
+- **Admin:** Memiliki kontrol penuh atas antrian operasional semua pelanggan, pembaruan status cucian (*Optimistic UI*), penghapusan pesanan, serta penambahan katalog layanan.
+
 ## Git Milestone Tag (UTS)
 
 ```bash

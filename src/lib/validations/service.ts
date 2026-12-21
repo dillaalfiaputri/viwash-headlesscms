@@ -20,4 +20,17 @@ export const createServiceSchema = z.object({
     .max(336, "Durasi maksimal 14 hari (336 jam)."),
 });
 
+export const serviceIdSchema = z.string().uuid("ID layanan tidak valid.");
+
+export const updateServiceSchema = createServiceSchema
+  .partial()
+  .extend({
+    is_active: z.boolean().optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "Minimal satu field layanan harus diubah.",
+  });
+
 export type CreateServiceInput = z.infer<typeof createServiceSchema>;
+export type UpdateServiceInput = z.infer<typeof updateServiceSchema>;
+

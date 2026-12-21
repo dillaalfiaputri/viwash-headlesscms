@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateBearer } from "@/lib/supabase/api-auth";
 import { corsHeaders, problemResponse } from "@/lib/api-error";
-import { createOrderSchema } from "@/lib/validations/order";
+import {
+  createOrderSchema,
+  orderApiFilterQuerySchema,
+} from "@/lib/validations/order";
 import { generateOrderCode } from "@/lib/utils";
 
 const PAGE_SIZE = 10;
@@ -27,9 +30,23 @@ export async function GET(request: NextRequest) {
   }
 
   const { searchParams } = request.nextUrl;
-  const search = searchParams.get("search")?.trim() ?? "";
-  const status = searchParams.get("status")?.trim() ?? "";
-  const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
+  const queryParsed = orderApiFilterQuerySchema.safeParse({
+    search: searchParams.get("search") ?? undefined,
+    status: searchParams.get("status")?.trim() ?? undefined,
+    page: searchParams.get("page") ?? undefined,
+  });
+
+  if (!queryParsed.success) {
+    return problemResponse(
+      422,
+      "Unprocessable Entity",
+      "Parameter query daftar pesanan tidak valid.",
+      queryParsed.error.flatten().fieldErrors,
+      origin
+    );
+  }
+
+  const { search, status, page } = queryParsed.data;
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
