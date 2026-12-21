@@ -1,11 +1,12 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
 import type { UserRole } from "@/types/database";
 
 export interface ApiAuthContext {
   userId: string;
   role: UserRole;
-  supabase: ReturnType<typeof createClient>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: SupabaseClient<any, "public", any>;
 }
 
 export async function authenticateBearer(
