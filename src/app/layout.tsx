@@ -3,9 +3,9 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ViWash — Sistem Manajemen Laundry Serverless",
+  title: "ViWash — Sistem Manajemen Laundry",
   description:
-    "Aplikasi manajemen operasional laundry berbasis Next.js 16, Supabase, Zod, dan Framer Motion (UTS Milestone 1).",
+    "Catat pesanan pelanggan, pantau status cucian, dan kelola layanan laundry dalam satu tempat.",
 };
 
 export default function RootLayout({

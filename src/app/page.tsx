@@ -10,16 +10,16 @@ export default function HomePage() {
       <MotionFadeIn className="space-y-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
           <Droplets className="h-3.5 w-3.5 text-primary" />
-          ViWash — UTS Milestone 1 (Minggu 1–8)
+          ViWash Laundry
         </div>
 
         <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Manajemen Operasional Laundry Modern &amp; Serverless
+          Kelola Operasional Laundry Lebih Mudah &amp; Rapi
         </h1>
 
         <p className="max-w-xl text-base text-muted-foreground">
-          Catat pesanan, pantau progres cuci secara real-time, kelola katalog
-          layanan, dan akses REST API universal yang siap untuk aplikasi mobile.
+          Catat pesanan pelanggan, pantau proses cucian dari antri sampai siap
+          diambil, dan atur layanan laundry dalam satu tempat.
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -40,30 +40,30 @@ export default function HomePage() {
         <Card>
           <CardHeader>
             <Zap className="mb-2 h-5 w-5 text-primary" />
-            <CardTitle>Dual Architecture</CardTitle>
+            <CardTitle>Catat Pesanan Cepat</CardTitle>
             <CardDescription>
-              Server Actions RPC untuk web dashboard &amp; REST API v1 (RFC
-              7807) untuk mobile client.
+              Pilih layanan, masukkan berat atau jumlah cucian, dan total harga
+              langsung dihitung otomatis.
             </CardDescription>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader>
             <ShieldCheck className="mb-2 h-5 w-5 text-primary" />
-            <CardTitle>Supabase Auth &amp; RLS</CardTitle>
+            <CardTitle>Aman &amp; Teratur</CardTitle>
             <CardDescription>
-              GitHub OAuth, Email/Password, Magic Link, Next.js 16 Proxy, dan
-              Row Level Security.
+              Masuk dengan akun Anda untuk melihat dan mengelola riwayat pesanan
+              dengan aman.
             </CardDescription>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader>
             <Layers className="mb-2 h-5 w-5 text-primary" />
-            <CardTitle>URL as State &amp; Motion</CardTitle>
+            <CardTitle>Pantau Status Cucian</CardTitle>
             <CardDescription>
-              Filter, debounce search 300ms, pagination di server, dan animasi
-              spring 60 FPS.
+              Cari pesanan dan saring berdasarkan status: antri, dicuci,
+              setrika, siap diambil, hingga selesai.
             </CardDescription>
           </CardHeader>
         </Card>
