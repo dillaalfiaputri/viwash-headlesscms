@@ -29,9 +29,9 @@ export default async function CustomerOrderPage() {
   const customerName =
     profile?.full_name || user?.email?.split("@")[0] || "Pelanggan";
 
-  // Fit exact viewport height with zero extra scroll (100dvh)
+  // Lock exactly to viewport so there is zero extra scroll or light gap below
   return (
-    <div className="-m-4 -mb-24 flex h-[calc(100dvh-56px)] flex-col overflow-hidden bg-[#0f5f52] sm:-m-8 md:h-[100dvh] lg:-m-10">
+    <div className="fixed inset-x-0 bottom-0 top-[52px] z-10 flex flex-col overflow-hidden bg-[#0f5f52] md:left-[240px] md:top-0">
       <CustomerChatOrder
         services={(services ?? []) as Service[]}
         customerName={customerName}
