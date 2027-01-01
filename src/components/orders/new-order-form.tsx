@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { toast } from "sonner";
-import { createOrder } from "@/actions/orders";
+import { createOrder, type CreatedOrderReceipt } from "@/actions/orders";
 import { initialActionState, type ActionState } from "@/lib/action-state";
 import { formatRupiah } from "@/lib/utils";
 import type { Service, Tag } from "@/types/database";
@@ -36,7 +36,7 @@ export function NewOrderForm({
 
   const [state, action] = useActionState(
     createOrder,
-    initialActionState as ActionState<{ id: string; order_code: string }>
+    initialActionState as ActionState<CreatedOrderReceipt>
   );
 
   const selectedService = useMemo(

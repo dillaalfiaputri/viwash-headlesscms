@@ -1,0 +1,180 @@
+"use client";
+
+import { useActionState, useEffect, useState, useTransition } from "react";
+import { useFormStatus } from "react-dom";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Loader2 } from "lucide-react";
+import {
+  createService,
+  toggleServiceActive,
+  updateServicePrice,
+} from "@/actions/services";
+import { initialActionState } from "@/lib/action-state";
+import { formatRupiah } from "@/lib/utils";
+import type { Service } from "@/types/database";
+
+function AddBtn() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0f5f52] px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-[#0c4f44] disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+      Tambah layanan
+    </button>
+  );
+}
+
+function ServiceCard({ service }: { service: Service }) {
+  const router = useRouter();
+  const [price, setPrice] = useState(String(service.price));
+  const [isPending, startTransition] = useTransition();
+
+  function handleSavePrice() {
+    const num = Number(price);
+    startTransition(async () => {
+      const res = await updateServicePrice(service.id, num);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    });
+  }
+
+  function handleToggle() {
+    startTransition(async () => {
+      const res = await toggleServiceActive(service.id, !service.is_active);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    });
+  }
+
+  return (
+    <div
+      className={`flex flex-col gap-3 rounded-[16px] bg-white p-5 ${
+        !service.is_active ? "opacity-65" : ""
+      }`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-[20px] font-medium text-[#10231f]">
+          {service.name}
+        </h3>
+        <span className="shrink-0 rounded-full bg-[#c8f7c5] px-3 py-0.5 text-xs font-medium text-[#10231f]">
+          {service.unit === "kg" ? "Kiloan" : "Satuan"}
+        </span>
+      </div>
+
+      {service.description && (
+        <p className="text-sm text-[#4a625c]">{service.description}</p>
+      )}
+
+      <p className="text-sm text-[#4a625c]">
+        Estimasi {service.duration_hours} jam · Saat ini{" "}
+        <strong className="text-[#0f5f52]">
+          {formatRupiah(service.price)}/{service.unit}
+        </strong>
+      </p>
+
+      <div className="mt-auto flex items-center gap-2 pt-2">
+        <input
+          type="number"
+          min="1"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          aria-label={`Harga ${service.name}`}
+          className="w-full rounded-[12px] bg-[#f1f7f4] px-3 py-2 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+        />
+        <button
+          type="button"
+          disabled={isPending}
+          onClick={handleSavePrice}
+          className="shrink-0 cursor-pointer rounded-full bg-[#0f5f52] px-4 py-2 text-center text-xs font-medium text-white hover:bg-[#0c4f44] disabled:opacity-60"
+        >
+          Simpan
+        </button>
+      </div>
+
+      <button
+        type="button"
+        disabled={isPending}
+        onClick={handleToggle}
+        className="w-full cursor-pointer rounded-full bg-[#f1f7f4] px-4 py-2 text-center text-xs font-medium text-[#10231f] hover:bg-[#dcebe5] disabled:opacity-60"
+      >
+        {service.is_active ? "Nonaktifkan layanan" : "Aktifkan layanan"}
+      </button>
+    </div>
+  );
+}
+
+export function ServicesManager({ services }: { services: Service[] }) {
+  const router = useRouter();
+  const [state, action] = useActionState(createService, initialActionState);
+
+  useEffect(() => {
+    if (!state.message) return;
+    if (state.success) {
+      toast.success(state.message);
+      router.refresh();
+    } else {
+      toast.error(state.message);
+    }
+  }, [state, router]);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <form
+        action={action}
+        className="grid grid-cols-1 gap-3 rounded-[16px] bg-white p-5 sm:grid-cols-2 lg:grid-cols-6"
+      >
+        <input
+          name="name"
+          type="text"
+          required
+          placeholder="Nama layanan"
+          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52] lg:col-span-2"
+        />
+        <select
+          name="unit"
+          defaultValue="kg"
+          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+        >
+          <option value="kg">Kiloan (kg)</option>
+          <option value="pcs">Satuan (pcs)</option>
+        </select>
+        <input
+          name="price"
+          type="number"
+          required
+          min="1"
+          placeholder="Harga (Rp)"
+          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+        />
+        <input
+          name="duration_hours"
+          type="number"
+          required
+          min="1"
+          defaultValue="24"
+          placeholder="Durasi (jam)"
+          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+        />
+        <AddBtn />
+      </form>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => (
+          <ServiceCard key={service.id} service={service} />
+        ))}
+      </div>
+    </div>
+  );
+}

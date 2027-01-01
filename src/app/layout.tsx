@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { Gabarito } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
+const gabarito = Gabarito({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-gabarito",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "ViWash — Sistem Manajemen Laundry",
+  title: "viwash — Sistem Manajemen Laundry",
   description:
-    "Catat pesanan pelanggan, pantau status cucian, dan kelola layanan laundry dalam satu tempat.",
+    "Pesanan kiloan atau satuan, estimasi biaya, dan status dalam satu tempat.",
 };
 
 export default function RootLayout({
@@ -14,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className="min-h-screen antialiased">
+    <html lang="id" className={gabarito.variable}>
+      <body className="min-h-screen font-sans antialiased">
         {children}
         <Toaster richColors position="top-right" />
       </body>

@@ -1,8 +1,9 @@
-export type UserRole = "admin" | "member";
+export type UserRole = "admin" | "kasir" | "member";
 
 export type ServiceUnit = "kg" | "pcs";
 
 export type OrderStatus =
+  | "menunggu_ditimbang"
   | "antri"
   | "dicuci"
   | "setrika"
@@ -10,6 +11,7 @@ export type OrderStatus =
   | "selesai";
 
 export const ORDER_STATUS_LIST: OrderStatus[] = [
+  "menunggu_ditimbang",
   "antri",
   "dicuci",
   "setrika",
@@ -18,9 +20,10 @@ export const ORDER_STATUS_LIST: OrderStatus[] = [
 ];
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
+  menunggu_ditimbang: "Menunggu ditimbang",
   antri: "Antri",
   dicuci: "Dicuci",
-  setrika: "Setrika",
+  setrika: "Disetrika",
   siap_diambil: "Siap Diambil",
   selesai: "Selesai",
 };
@@ -56,8 +59,10 @@ export interface Order {
   id: string;
   order_code: string;
   customer_id: string;
+  customer_name: string | null;
+  customer_phone: string | null;
   service_id: string;
-  weight_or_qty: number;
+  weight_or_qty: number | null;
   total_price: number;
   status: OrderStatus;
   notes: string | null;

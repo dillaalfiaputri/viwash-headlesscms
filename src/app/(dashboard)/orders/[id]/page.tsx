@@ -1,15 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatRupiah, formatDateTime } from "@/lib/utils";
-import type { Order, UserRole } from "@/types/database";
-import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { StatusBadge } from "@/components/orders/status-badge";
-import { OptimisticStatusControl } from "@/components/orders/optimistic-status-control";
-import { OrderProgressStepper } from "@/components/orders/order-progress-stepper";
+import type { Order, Service, UserRole } from "@/types/database";
+import { OrderStatusHistory } from "@/components/orders/order-status-history";
+import { PendingWeighCard } from "@/components/orders/pending-weigh-card";
+import { EditOrderForm } from "@/components/orders/edit-order-form";
 import { DeleteOrderButton } from "@/components/orders/delete-order-button";
 import { orderIdSchema } from "@/lib/validations/order";
+
+export const metadata: Metadata = {
+  title: "Detail Pesanan — viwash",
+};
 
 export default async function OrderDetailPage({
   params,
@@ -27,22 +30,24 @@ export default async function OrderDetailPage({
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: profile }, { data, error }] = await Promise.all([
-    user
-      ? supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", user.id)
-          .single()
-      : Promise.resolve({ data: null }),
-    supabase
-      .from("orders")
-      .select(
-        "id, order_code, customer_id, service_id, weight_or_qty, total_price, status, notes, due_at, created_at, updated_at, service:services(id, name, unit, price), customer:profiles(id, full_name, phone), order_tags(tag:tags(id, name, color))"
-      )
-      .eq("id", idParsed.data)
-      .single(),
-  ]);
+  const [{ data: profile }, { data, error }, { data: services }] =
+    await Promise.all([
+      user
+        ? supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single()
+        : Promise.resolve({ data: null }),
+      supabase
+        .from("orders")
+        .select(
+          "id, order_code, customer_id, customer_name, customer_phone, service_id, weight_or_qty, total_price, status, notes, due_at, created_at, updated_at, service:services(id, name, unit, price), customer:profiles(id, full_name, phone), order_tags(tag:tags(id, name, color))"
+        )
+        .eq("id", idParsed.data)
+        .single(),
+      supabase.from("services").select("*").eq("is_active", true).order("price"),
+    ]);
 
   if (error || !data) {
     notFound();
@@ -50,108 +55,133 @@ export default async function OrderDetailPage({
 
   const role: UserRole = (profile?.role as UserRole) ?? "member";
   const isAdmin = role === "admin";
+  const isStaff = role === "admin" || role === "kasir";
   const order = data as unknown as Order;
 
-  if (!isAdmin && user && order.customer_id !== user.id) {
+  if (!isStaff && user && order.customer_id !== user.id) {
     notFound();
   }
 
+  const customerName =
+    order.customer_name || order.customer?.full_name || order.order_code;
+  const customerPhone = order.customer_phone || order.customer?.phone || "-";
+  const backHref = isStaff ? "/dashboard" : "/my-orders";
+  const backLabel = isStaff ? "← Papan pesanan" : "← Pesanan saya";
+
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
+    <div className="mx-auto flex w-full max-w-[1140px] flex-col gap-5 sm:gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          href="/dashboard"
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          href={backHref}
+          className="inline-flex items-center justify-center rounded-full bg-white px-4 py-2 text-center text-sm font-medium text-[#10231f] transition-colors hover:bg-[#dcebe5]"
         >
-          Kembali
+          {backLabel}
         </Link>
 
-        {isAdmin && (
-          <DeleteOrderButton orderId={order.id} orderCode={order.order_code} />
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {isStaff && (
+            <EditOrderForm
+              order={order}
+              services={(services ?? []) as Service[]}
+            />
+          )}
+          {isAdmin && (
+            <DeleteOrderButton
+              orderId={order.id}
+              orderCode={order.order_code}
+            />
+          )}
+        </div>
       </div>
 
-      <section className="space-y-6 rounded-lg border border-border bg-card p-5 sm:p-6">
-        <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="font-mono text-xl font-bold text-foreground">
-                {order.order_code}
-              </h1>
-              <StatusBadge status={order.status} />
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Dibuat {formatDateTime(order.created_at)}
-            </p>
-          </div>
-          <div className="sm:text-right">
-            <p className="text-xs text-muted-foreground">Total Biaya</p>
-            <p className="text-lg font-bold text-foreground">
-              {formatRupiah(order.total_price)}
-            </p>
-          </div>
-        </div>
+      <h1 className="text-[28px] font-medium leading-tight text-[#10231f] sm:text-[38px]">
+        Pesanan {customerName}
+      </h1>
 
-        <div className="space-y-2">
-          <h2 className="text-xs font-medium text-muted-foreground">
-            Tahapan Cucian
-          </h2>
-          <OrderProgressStepper status={order.status} />
-        </div>
-
-        <dl className="grid gap-4 border-t border-border pt-4 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="text-xs text-muted-foreground">Layanan</dt>
-            <dd className="mt-0.5 font-medium">{order.service?.name ?? "-"}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Jumlah</dt>
-            <dd className="mt-0.5 font-medium">
-              {order.weight_or_qty} {order.service?.unit ?? ""}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Estimasi Selesai</dt>
-            <dd className="mt-0.5">{formatDateTime(order.due_at)}</dd>
-          </div>
-          {isAdmin && order.customer && (
-            <div>
-              <dt className="text-xs text-muted-foreground">Pelanggan</dt>
-              <dd className="mt-0.5 font-medium">{order.customer.full_name}</dd>
+      {/* Two-column layout on desktop: status left, details right */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          {isStaff && order.status === "menunggu_ditimbang" && (
+            <div className="rounded-[16px] bg-white p-4 sm:p-5">
+              <p className="mb-3 text-sm font-medium text-[#0f5f52]">
+                Aksi utama: Timbang cucian untuk menghitung total dan
+                memasukkan ke Antri
+              </p>
+              <PendingWeighCard order={order} />
             </div>
           )}
-          <div className="sm:col-span-2">
-            <dt className="text-xs text-muted-foreground">Catatan</dt>
-            <dd className="mt-0.5 text-muted-foreground">
-              {order.notes || "-"}
-            </dd>
-          </div>
-        </dl>
 
-        {order.order_tags && order.order_tags.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-            <span className="text-xs text-muted-foreground">Label:</span>
-            {order.order_tags.map(({ tag }) => (
-              <Badge key={tag.id} variant="outline" className="rounded-md">
-                {tag.name}
-              </Badge>
-            ))}
-          </div>
-        )}
+          <OrderStatusHistory
+            orderId={order.id}
+            initialStatus={order.status}
+            isAdmin={isStaff}
+            createdAt={order.created_at}
+            updatedAt={order.updated_at}
+          />
+        </div>
 
-        {/* Kontrol status hanya tampil untuk admin; member tidak punya tombol aksi */}
-        {isAdmin && (
-          <div className="space-y-2.5 border-t border-border pt-4">
-            <p className="text-sm font-medium text-foreground">
-              Perbarui Status Pesanan
+        {/* Details card (right column on desktop) */}
+        <section className="grid grid-cols-1 gap-4 rounded-[16px] bg-white p-5 sm:grid-cols-2 sm:p-6 lg:col-span-5 lg:grid-cols-1">
+          <div>
+            <p className="text-sm text-[#4a625c]">Nomor pesanan</p>
+            <p className="mt-0.5 font-mono text-base font-medium text-[#10231f]">
+              {order.order_code}
             </p>
-            <OptimisticStatusControl
-              orderId={order.id}
-              initialStatus={order.status}
-            />
           </div>
-        )}
-      </section>
+          <div>
+            <p className="text-sm text-[#4a625c]">Total biaya</p>
+            <p className="mt-0.5 text-2xl font-medium text-[#0f5f52]">
+              {order.status === "menunggu_ditimbang"
+                ? "Menyusul setelah ditimbang"
+                : formatRupiah(order.total_price)}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-[#4a625c]">Nomor HP</p>
+            <p className="mt-0.5 text-base text-[#10231f]">{customerPhone}</p>
+          </div>
+          <div>
+            <p className="text-sm text-[#4a625c]">Layanan &amp; jumlah</p>
+            <p className="mt-0.5 text-base font-medium text-[#10231f]">
+              {order.service?.name ?? "-"} ·{" "}
+              {order.weight_or_qty != null
+                ? `${order.weight_or_qty} ${order.service?.unit ?? ""}`
+                : "Belum ditimbang"}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-[#4a625c]">Perkiraan selesai</p>
+            <p className="mt-0.5 text-base text-[#10231f]">
+              {order.due_at ? formatDateTime(order.due_at) : "-"}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-[#4a625c]">Dibuat</p>
+            <p className="mt-0.5 text-base text-[#10231f]">
+              {formatDateTime(order.created_at)}
+            </p>
+          </div>
+          {order.notes && (
+            <div>
+              <p className="text-sm text-[#4a625c]">Catatan</p>
+              <p className="mt-0.5 text-base text-[#10231f]">{order.notes}</p>
+            </div>
+          )}
+          {order.order_tags && order.order_tags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm text-[#4a625c]">Label:</span>
+              {order.order_tags.map(({ tag }) => (
+                <span
+                  key={tag.id}
+                  className="rounded-full bg-[#c8f7c5] px-3 py-1 text-xs font-medium text-[#10231f]"
+                >
+                  {tag.name}
+                </span>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

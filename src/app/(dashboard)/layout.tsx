@@ -1,53 +1,20 @@
-import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/actions/auth";
-import { Button } from "@/components/ui/button";
+import { getCurrentUserAndProfile } from "@/lib/supabase/current-user";
+import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const { data: profile } = user
-    ? await supabase
-        .from("profiles")
-        .select("full_name, role")
-        .eq("id", user.id)
-        .single()
-    : { data: null };
+  const { profile } = await getCurrentUserAndProfile();
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link
-            href="/dashboard"
-            className="text-base font-bold tracking-tight text-foreground"
-          >
-            ViWash
-          </Link>
-
-          <div className="flex items-center gap-3">
-            {profile && (
-              <span className="hidden text-sm text-muted-foreground sm:inline">
-                {profile.full_name} ({profile.role})
-              </span>
-            )}
-            <form action={signOut}>
-              <Button type="submit" variant="outline" size="sm">
-                Keluar
-              </Button>
-            </form>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">{children}</main>
+    <div className="flex min-h-screen w-full flex-col bg-[#f1f7f4] md:flex-row">
+      <DashboardSidebar
+        userName={profile?.full_name}
+        userRole={profile?.role}
+      />
+      <main className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">{children}</main>
     </div>
   );
 }

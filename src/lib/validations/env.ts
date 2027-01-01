@@ -23,11 +23,20 @@ export type PublicEnv = z.infer<typeof publicEnvSchema>;
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
 export function getPublicEnv(): PublicEnv {
-  return publicEnvSchema.parse({
+  const result = publicEnvSchema.safeParse({
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || undefined,
   });
+
+  if (!result.success) {
+    const details = result.error.issues
+      .map((i) => `${i.path.join(".")}: ${i.message}`)
+      .join(" | ");
+    throw new Error(`Environment variable belum lengkap: ${details}`);
+  }
+
+  return result.data;
 }
 
 export function getServerEnv(): ServerEnv {

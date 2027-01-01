@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: 210 20% 98%;
-  --foreground: 222 47% 11%;
+  --background: 147 23% 96%;
+  --foreground: 167 37% 10%;
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --primary: 199 89% 40%;
+  --card-foreground: 167 37% 10%;
+  --primary: 170 73% 22%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 40% 94%;
-  --secondary-foreground: 222 47% 11%;
-  --muted: 210 40% 94%;
-  --muted-foreground: 215 16% 45%;
-  --accent: 199 89% 94%;
-  --accent-foreground: 199 89% 28%;
+  --secondary: 156 26% 89%;
+  --secondary-foreground: 167 37% 10%;
+  --muted: 156 26% 89%;
+  --muted-foreground: 165 14% 34%;
+  --accent: 116 74% 87%;
+  --accent-foreground: 167 37% 10%;
   --destructive: 0 84% 55%;
   --destructive-foreground: 0 0% 100%;
-  --border: 214 32% 90%;
-  --ring: 199 89% 40%;
-  --radius: 0.75rem;
+  --border: 158 20% 84%;
+  --ring: 170 73% 22%;
+  --radius: 1rem;
 }
 
 @theme inline {
+  --font-sans: var(--font-gabarito), "Gabarito", ui-sans-serif, system-ui, sans-serif;
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -37,11 +38,18 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-border: hsl(var(--border));
   --color-ring: hsl(var(--ring));
+
+  --color-viwash-teal: #0f5f52;
+  --color-viwash-teal-dark: #0c4f44;
+  --color-viwash-mint: #c8f7c5;
+  --color-viwash-surface: #f1f7f4;
+  --color-viwash-chat: #dcebe5;
+  --color-viwash-ink: #10231f;
+  --color-viwash-muted: #4a625c;
 }
 
 body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f1f7f4;
+  color: #10231f;
+  font-family: var(--font-gabarito), "Gabarito", ui-sans-serif, system-ui, sans-serif;
 }

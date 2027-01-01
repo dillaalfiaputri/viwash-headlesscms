@@ -1,38 +1,32 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthPortal } from "@/components/auth/auth-portal";
+
+export const metadata: Metadata = {
+  title: "Masuk — viwash",
+};
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; mode?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, mode } = await searchParams;
+  const initialMode = mode === "signup" ? "signup" : "signin";
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="space-y-1">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-[#0f5f52] px-4 py-12">
+      <div className="w-full max-w-[480px] space-y-5">
+        <div className="text-center">
           <Link
             href="/"
-            className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+            className="text-[28px] font-medium tracking-tight text-white hover:opacity-90"
           >
-            Kembali ke beranda
+            viwash
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Masuk ke ViWash
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Gunakan GitHub, email dan kata sandi, atau Magic Link.
-          </p>
         </div>
 
-        {error && (
-          <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
-            {error}
-          </p>
-        )}
-
-        <AuthPortal />
+        <AuthPortal initialMode={initialMode} externalError={error} />
       </div>
     </main>
   );

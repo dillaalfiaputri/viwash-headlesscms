@@ -5,6 +5,7 @@ const STATUS_VARIANT: Record<
   OrderStatus,
   "amber" | "sky" | "violet" | "emerald" | "slate"
 > = {
+  menunggu_ditimbang: "slate",
   antri: "amber",
   dicuci: "sky",
   setrika: "violet",
