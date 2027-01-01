@@ -22,14 +22,14 @@ export default async function HomePage() {
         </p>
 
         <h1 className="text-[44px] font-medium leading-[1.08] tracking-tight sm:text-[68px] lg:text-[88px]">
-          Catat cucian
+          Urus cucian
           <br />
           semudah balas chat.
         </h1>
 
         <p className="max-w-2xl text-[18px] font-normal leading-normal text-[#500724]/85 sm:text-[22px]">
-          Pesanan kiloan atau satuan, estimasi biaya, dan status dalam satu
-          tempat.
+          Pesan laundry kiloan atau satuan, cek estimasi biaya, dan pantau
+          status cucian dalam satu tempat.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
