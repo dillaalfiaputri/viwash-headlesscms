@@ -14,7 +14,9 @@ export default async function DashboardLayout({
         userName={profile?.full_name}
         userRole={profile?.role}
       />
-      <main className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">{children}</main>
+      <main className="min-w-0 flex-1 p-4 pb-24 sm:p-8 md:pb-10 lg:p-10">
+        {children}
+      </main>
     </div>
   );
 }

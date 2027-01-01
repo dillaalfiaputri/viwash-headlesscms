@@ -29,18 +29,9 @@ export default async function CustomerOrderPage() {
   const customerName =
     profile?.full_name || user?.email?.split("@")[0] || "Pelanggan";
 
+  // Pull full-bleed chat canvas on mobile & desktop (cancels main padding)
   return (
-    <div className="mx-auto flex w-full max-w-[820px] flex-col gap-5 sm:gap-6">
-      <div className="space-y-1 text-center">
-        <h1 className="text-[28px] font-medium leading-normal text-[#10231f] sm:text-[40px]">
-          Pesan cucian
-        </h1>
-        <p className="text-sm text-[#4a625c] sm:text-base">
-          Pilih layanan lewat tombol balasan. Total biaya dihitung setelah
-          ditimbang oleh kasir.
-        </p>
-      </div>
-
+    <div className="-m-4 -mb-24 min-h-[calc(100dvh-56px)] bg-[#0f5f52] sm:-m-8 md:min-h-[100dvh] lg:-m-10">
       <CustomerChatOrder
         services={(services ?? []) as Service[]}
         customerName={customerName}
