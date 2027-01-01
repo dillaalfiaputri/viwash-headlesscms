@@ -160,10 +160,10 @@ export function DashboardSidebar({
         </form>
       </header>
 
-      {/* Mobile Bottom Tab Navigation */}
+      {/* Mobile Floating Bottom Tab Navigation */}
       <nav
         aria-label="Navigasi bawah"
-        className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-[#0f5f52]/10 bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(16,35,31,0.06)] md:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-around rounded-full border border-white/15 bg-[#0f5f52]/90 px-2 py-1.5 text-white shadow-[0_8px_30px_rgba(16,35,31,0.28)] backdrop-blur-md md:hidden"
       >
         {navItems.map((item) => {
           const isActive =
@@ -176,19 +176,13 @@ export function DashboardSidebar({
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[11px] transition-colors ${
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[11px] transition-colors ${
                 isActive
-                  ? "font-medium text-[#0f5f52]"
-                  : "font-normal text-[#4a625c]"
+                  ? "bg-[#c8f7c5] font-medium text-[#10231f]"
+                  : "font-normal text-white/80 hover:text-white"
               }`}
             >
-              <span
-                className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                  isActive ? "bg-[#c8f7c5]" : "bg-transparent"
-                }`}
-              >
-                <NavIcon icon={item.icon} className="h-4 w-4" />
-              </span>
+              <NavIcon icon={item.icon} className="h-4 w-4" />
               <span className="truncate">{item.shortLabel}</span>
             </Link>
           );

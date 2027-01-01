@@ -66,7 +66,7 @@ export function CustomerChatOrder({
 
   if (sentCode) {
     return (
-      <div className="mx-auto flex min-h-[calc(100dvh-120px)] w-full max-w-[720px] flex-col justify-center gap-4 px-5 pb-28 pt-8 text-white md:min-h-[100dvh] md:pb-12">
+      <div className="mx-auto flex h-full w-full max-w-[720px] flex-col justify-center gap-4 px-5 pb-20 pt-6 text-white md:pb-8">
         <div className="flex justify-start">
           <div className="flex items-start gap-2.5 rounded-[20px] rounded-bl-[6px] bg-white px-5 py-4 text-[17px] text-[#10231f]">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0f5f52]" />
@@ -105,7 +105,7 @@ export function CustomerChatOrder({
   return (
     <form
       action={action}
-      className="mx-auto flex min-h-[calc(100dvh-56px)] w-full max-w-[760px] flex-col justify-between gap-4 px-4 pb-28 pt-6 sm:px-6 md:min-h-[100dvh] md:justify-center md:pb-10"
+      className="mx-auto flex h-full w-full max-w-[760px] flex-col overflow-hidden px-4 pb-20 pt-4 sm:px-6 md:justify-center md:pb-8"
     >
       <input
         type="hidden"
@@ -113,10 +113,11 @@ export function CustomerChatOrder({
         value={selectedService?.id ?? ""}
       />
 
-      <div className="flex flex-col gap-3.5">
+      {/* Scrollable chat area */}
+      <div className="flex flex-1 flex-col gap-3 overflow-y-auto pb-3 md:flex-none md:overflow-visible">
         {/* Bot greeting */}
         <div className="flex justify-start">
-          <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-5 py-3.5 text-[16px] text-[#10231f] sm:text-[18px]">
+          <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-4 py-3 text-[16px] text-[#10231f] sm:px-5 sm:py-3.5 sm:text-[18px]">
             Halo {customerName}, mau cuci apa hari ini?
           </div>
         </div>
@@ -130,7 +131,7 @@ export function CustomerChatOrder({
                 key={service.id}
                 type="button"
                 onClick={() => setSelectedServiceId(service.id)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-center text-[14px] transition-colors sm:px-5 sm:py-2.5 sm:text-[15px] ${
+                className={`cursor-pointer rounded-full px-3.5 py-2 text-center text-[13px] transition-colors sm:px-5 sm:py-2.5 sm:text-[15px] ${
                   active
                     ? "bg-[#c8f7c5] font-medium text-[#10231f]"
                     : "border-2 border-[#c8f7c5] bg-transparent text-white hover:bg-white/10"
@@ -145,7 +146,7 @@ export function CustomerChatOrder({
         {/* Bot reply with price */}
         {selectedService && (
           <div className="flex justify-start">
-            <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-5 py-3.5 text-[16px] text-[#10231f] sm:text-[17px]">
+            <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-4 py-3 text-[15px] text-[#10231f] sm:px-5 sm:py-3.5 sm:text-[17px]">
               Siap,{" "}
               <strong>
                 {formatRupiah(selectedService.price)}/{selectedService.unit}
@@ -156,7 +157,7 @@ export function CustomerChatOrder({
         )}
 
         {/* User input bubbles */}
-        <div className="flex flex-col items-end gap-2.5">
+        <div className="flex flex-col items-end gap-2">
           <input
             name="customer_phone"
             type="tel"
@@ -165,7 +166,7 @@ export function CustomerChatOrder({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Nomor HP"
-            className="w-full max-w-[320px] rounded-[20px] rounded-br-[6px] bg-white px-5 py-3 text-[16px] text-[#10231f] placeholder:text-[#4a625c]/70 focus:outline-none focus:ring-2 focus:ring-[#c8f7c5]"
+            className="w-full max-w-[320px] rounded-[20px] rounded-br-[6px] bg-white px-4 py-2.5 text-[15px] text-[#10231f] placeholder:text-[#4a625c]/70 focus:outline-none focus:ring-2 focus:ring-[#c8f7c5] sm:px-5 sm:py-3 sm:text-[16px]"
           />
           <input
             name="notes"
@@ -175,7 +176,7 @@ export function CustomerChatOrder({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Catatan (opsional)"
-            className="w-full max-w-[360px] rounded-[20px] rounded-br-[6px] bg-white/95 px-5 py-3 text-[16px] text-[#10231f] placeholder:text-[#4a625c]/70 focus:outline-none focus:ring-2 focus:ring-[#c8f7c5]"
+            className="w-full max-w-[360px] rounded-[20px] rounded-br-[6px] bg-white/95 px-4 py-2.5 text-[15px] text-[#10231f] placeholder:text-[#4a625c]/70 focus:outline-none focus:ring-2 focus:ring-[#c8f7c5] sm:px-5 sm:py-3 sm:text-[16px]"
           />
         </div>
 
@@ -186,7 +187,8 @@ export function CustomerChatOrder({
         )}
       </div>
 
-      <div className="flex justify-end pt-2">
+      {/* Pinned send button at bottom of chat */}
+      <div className="shrink-0 pt-2 sm:flex sm:justify-end">
         <SendOrderButton disabled={!canSend} />
       </div>
     </form>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Gabarito } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -9,6 +9,13 @@ const gabarito = Gabarito({
   variable: "--font-gabarito",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#0f5f52",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "viwash — Sistem Manajemen Laundry",

@@ -29,9 +29,9 @@ export default async function CustomerOrderPage() {
   const customerName =
     profile?.full_name || user?.email?.split("@")[0] || "Pelanggan";
 
-  // Pull full-bleed chat canvas on mobile & desktop (cancels main padding)
+  // Fit exact viewport height with zero extra scroll (100dvh)
   return (
-    <div className="-m-4 -mb-24 min-h-[calc(100dvh-56px)] bg-[#0f5f52] sm:-m-8 md:min-h-[100dvh] lg:-m-10">
+    <div className="-m-4 -mb-24 flex h-[calc(100dvh-56px)] flex-col overflow-hidden bg-[#0f5f52] sm:-m-8 md:h-[100dvh] lg:-m-10">
       <CustomerChatOrder
         services={(services ?? []) as Service[]}
         customerName={customerName}
