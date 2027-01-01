@@ -20,7 +20,7 @@ function AddBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0f5f52] px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-[#0c4f44] disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#BE185D] px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-[#9D174D] disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending && <Loader2 className="h-4 w-4 animate-spin" />}
       Tambah layanan
@@ -65,21 +65,21 @@ function ServiceCard({ service }: { service: Service }) {
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[20px] font-medium text-[#10231f]">
+        <h3 className="text-[20px] font-medium text-[#500724]">
           {service.name}
         </h3>
-        <span className="shrink-0 rounded-full bg-[#c8f7c5] px-3 py-0.5 text-xs font-medium text-[#10231f]">
+        <span className="shrink-0 rounded-full bg-[#FCE7F3] px-3 py-0.5 text-xs font-medium text-[#500724]">
           {service.unit === "kg" ? "Kiloan" : "Satuan"}
         </span>
       </div>
 
       {service.description && (
-        <p className="text-sm text-[#4a625c]">{service.description}</p>
+        <p className="text-sm text-[#831843]">{service.description}</p>
       )}
 
-      <p className="text-sm text-[#4a625c]">
+      <p className="text-sm text-[#831843]">
         Estimasi {service.duration_hours} jam · Saat ini{" "}
-        <strong className="text-[#0f5f52]">
+        <strong className="text-[#BE185D]">
           {formatRupiah(service.price)}/{service.unit}
         </strong>
       </p>
@@ -91,13 +91,13 @@ function ServiceCard({ service }: { service: Service }) {
           value={price}
           onChange={(e) => setPrice(e.target.value)}
           aria-label={`Harga ${service.name}`}
-          className="w-full rounded-[12px] bg-[#f1f7f4] px-3 py-2 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+          className="w-full rounded-[12px] bg-[#FDF2F8] px-3 py-2 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
         />
         <button
           type="button"
           disabled={isPending}
           onClick={handleSavePrice}
-          className="shrink-0 cursor-pointer rounded-full bg-[#0f5f52] px-4 py-2 text-center text-xs font-medium text-white hover:bg-[#0c4f44] disabled:opacity-60"
+          className="shrink-0 cursor-pointer rounded-full bg-[#BE185D] px-4 py-2 text-center text-xs font-medium text-white hover:bg-[#9D174D] disabled:opacity-60"
         >
           Simpan
         </button>
@@ -107,7 +107,7 @@ function ServiceCard({ service }: { service: Service }) {
         type="button"
         disabled={isPending}
         onClick={handleToggle}
-        className="w-full cursor-pointer rounded-full bg-[#f1f7f4] px-4 py-2 text-center text-xs font-medium text-[#10231f] hover:bg-[#dcebe5] disabled:opacity-60"
+        className="w-full cursor-pointer rounded-full bg-[#FDF2F8] px-4 py-2 text-center text-xs font-medium text-[#500724] hover:bg-[#FBCFE8] disabled:opacity-60"
       >
         {service.is_active ? "Nonaktifkan layanan" : "Aktifkan layanan"}
       </button>
@@ -140,12 +140,12 @@ export function ServicesManager({ services }: { services: Service[] }) {
           type="text"
           required
           placeholder="Nama layanan"
-          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52] lg:col-span-2"
+          className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D] lg:col-span-2"
         />
         <select
           name="unit"
           defaultValue="kg"
-          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+          className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
         >
           <option value="kg">Kiloan (kg)</option>
           <option value="pcs">Satuan (pcs)</option>
@@ -156,7 +156,7 @@ export function ServicesManager({ services }: { services: Service[] }) {
           required
           min="1"
           placeholder="Harga (Rp)"
-          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+          className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
         />
         <input
           name="duration_hours"
@@ -165,7 +165,7 @@ export function ServicesManager({ services }: { services: Service[] }) {
           min="1"
           defaultValue="24"
           placeholder="Durasi (jam)"
-          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+          className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
         />
         <AddBtn />
       </form>

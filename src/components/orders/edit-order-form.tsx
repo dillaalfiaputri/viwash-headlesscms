@@ -16,7 +16,7 @@ function SaveEditBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0f5f52] px-5 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-[#0c4f44] disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#BE185D] px-5 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-[#9D174D] disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending && <Loader2 className="h-4 w-4 animate-spin" />}
       Simpan koreksi
@@ -53,7 +53,7 @@ export function EditOrderForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-center text-sm font-medium text-[#10231f] transition-colors hover:bg-[#dcebe5]"
+        className="inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-center text-sm font-medium text-[#500724] transition-colors hover:bg-[#FBCFE8]"
       >
         <Pencil className="h-3.5 w-3.5" />
         Koreksi pesanan
@@ -67,13 +67,13 @@ export function EditOrderForm({
       className="flex w-full max-w-[700px] flex-col gap-4 rounded-[16px] bg-white p-5 sm:p-6"
     >
       <div className="flex items-center justify-between">
-        <h2 className="text-[20px] font-medium text-[#10231f]">
+        <h2 className="text-[20px] font-medium text-[#500724]">
           Koreksi pesanan
         </h2>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="cursor-pointer rounded-full px-3 py-1 text-sm text-[#4a625c] hover:bg-[#f1f7f4]"
+          className="cursor-pointer rounded-full px-3 py-1 text-sm text-[#831843] hover:bg-[#FDF2F8]"
         >
           Batal
         </button>
@@ -81,7 +81,7 @@ export function EditOrderForm({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
-          <label htmlFor="edit_name" className="text-xs text-[#4a625c]">
+          <label htmlFor="edit_name" className="text-xs text-[#831843]">
             Nama pelanggan
           </label>
           <input
@@ -90,11 +90,11 @@ export function EditOrderForm({
             type="text"
             required
             defaultValue={order.customer_name || order.customer?.full_name || ""}
-            className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+            className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="edit_phone" className="text-xs text-[#4a625c]">
+          <label htmlFor="edit_phone" className="text-xs text-[#831843]">
             Nomor HP
           </label>
           <input
@@ -103,18 +103,18 @@ export function EditOrderForm({
             type="tel"
             required
             defaultValue={order.customer_phone || order.customer?.phone || ""}
-            className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+            className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="edit_service" className="text-xs text-[#4a625c]">
+          <label htmlFor="edit_service" className="text-xs text-[#831843]">
             Layanan
           </label>
           <select
             id="edit_service"
             name="service_id"
             defaultValue={order.service_id}
-            className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+            className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
           >
             {services.map((s) => (
               <option key={s.id} value={s.id}>
@@ -124,7 +124,7 @@ export function EditOrderForm({
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="edit_qty" className="text-xs text-[#4a625c]">
+          <label htmlFor="edit_qty" className="text-xs text-[#831843]">
             Jumlah
           </label>
           <input
@@ -136,13 +136,13 @@ export function EditOrderForm({
             max="500"
             required
             defaultValue={order.weight_or_qty ?? ""}
-            className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+            className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
           />
         </div>
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="edit_notes" className="text-xs text-[#4a625c]">
+        <label htmlFor="edit_notes" className="text-xs text-[#831843]">
           Catatan
         </label>
         <input
@@ -151,7 +151,7 @@ export function EditOrderForm({
           type="text"
           maxLength={300}
           defaultValue={order.notes ?? ""}
-          className="rounded-[12px] bg-[#f1f7f4] px-3.5 py-2.5 text-sm text-[#10231f] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+          className="rounded-[12px] bg-[#FDF2F8] px-3.5 py-2.5 text-sm text-[#500724] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
         />
       </div>
 

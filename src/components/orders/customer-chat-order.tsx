@@ -16,7 +16,7 @@ function SendOrderButton({ disabled }: { disabled?: boolean }) {
     <button
       type="submit"
       disabled={pending || disabled}
-      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#c8f7c5] px-6 py-3.5 text-center text-[16px] font-medium text-[#10231f] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
+      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FCE7F3] px-6 py-3.5 text-center text-[16px] font-medium text-[#500724] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
     >
       {pending ? (
         <Loader2 className="h-4 w-4 animate-spin" />
@@ -68,11 +68,11 @@ export function CustomerChatOrder({
     return (
       <div className="mx-auto flex h-full w-full max-w-[720px] flex-col justify-center gap-4 px-5 pb-20 pt-6 text-white md:pb-8">
         <div className="flex justify-start">
-          <div className="flex items-start gap-2.5 rounded-[20px] rounded-bl-[6px] bg-white px-5 py-4 text-[17px] text-[#10231f]">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0f5f52]" />
+          <div className="flex items-start gap-2.5 rounded-[20px] rounded-bl-[6px] bg-white px-5 py-4 text-[17px] text-[#500724]">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#BE185D]" />
             <span>
               Beres, {customerName}. Pesanan{" "}
-              <strong className="font-mono text-[#0f5f52]">{sentCode}</strong>{" "}
+              <strong className="font-mono text-[#BE185D]">{sentCode}</strong>{" "}
               sudah masuk. Total menyusul setelah ditimbang.
             </span>
           </div>
@@ -81,7 +81,7 @@ export function CustomerChatOrder({
         <div className="flex flex-wrap justify-end gap-2.5 pt-2">
           <Link
             href="/my-orders"
-            className="inline-flex items-center justify-center rounded-full bg-[#c8f7c5] px-6 py-3 text-center text-[15px] font-medium text-[#10231f] hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-[#FCE7F3] px-6 py-3 text-center text-[15px] font-medium text-[#500724] hover:opacity-90"
           >
             Lihat pesanan
           </Link>
@@ -91,7 +91,7 @@ export function CustomerChatOrder({
               setSentCode(null);
               setNotes("");
             }}
-            className="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-[#c8f7c5] px-6 py-3 text-center text-[15px] text-white hover:bg-white/10"
+            className="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-[#FCE7F3] px-6 py-3 text-center text-[15px] text-white hover:bg-white/10"
           >
             Pesan lagi
           </button>
@@ -117,7 +117,7 @@ export function CustomerChatOrder({
       <div className="flex flex-1 flex-col gap-3 overflow-y-auto pb-3 md:flex-none md:overflow-visible">
         {/* Bot greeting */}
         <div className="flex justify-start">
-          <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-4 py-3 text-[16px] text-[#10231f] sm:px-5 sm:py-3.5 sm:text-[18px]">
+          <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-4 py-3 text-[16px] text-[#500724] sm:px-5 sm:py-3.5 sm:text-[18px]">
             Halo {customerName}, mau cuci apa hari ini?
           </div>
         </div>
@@ -133,8 +133,8 @@ export function CustomerChatOrder({
                 onClick={() => setSelectedServiceId(service.id)}
                 className={`cursor-pointer rounded-full px-3.5 py-2 text-center text-[13px] transition-colors sm:px-5 sm:py-2.5 sm:text-[15px] ${
                   active
-                    ? "bg-[#c8f7c5] font-medium text-[#10231f]"
-                    : "border-2 border-[#c8f7c5] bg-transparent text-white hover:bg-white/10"
+                    ? "bg-[#FCE7F3] font-medium text-[#500724]"
+                    : "border-2 border-[#FCE7F3] bg-transparent text-white hover:bg-white/10"
                 }`}
               >
                 {service.name} · {formatRupiah(service.price)}/{service.unit}
@@ -146,7 +146,7 @@ export function CustomerChatOrder({
         {/* Bot reply with price */}
         {selectedService && (
           <div className="flex justify-start">
-            <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-4 py-3 text-[15px] text-[#10231f] sm:px-5 sm:py-3.5 sm:text-[17px]">
+            <div className="max-w-[85%] rounded-[20px] rounded-bl-[6px] bg-white px-4 py-3 text-[15px] text-[#500724] sm:px-5 sm:py-3.5 sm:text-[17px]">
               Siap,{" "}
               <strong>
                 {formatRupiah(selectedService.price)}/{selectedService.unit}
@@ -166,7 +166,7 @@ export function CustomerChatOrder({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Nomor HP"
-            className="w-full max-w-[320px] rounded-[20px] rounded-br-[6px] bg-white px-4 py-2.5 text-[15px] text-[#10231f] placeholder:text-[#4a625c]/70 focus:outline-none focus:ring-2 focus:ring-[#c8f7c5] sm:px-5 sm:py-3 sm:text-[16px]"
+            className="w-full max-w-[320px] rounded-[20px] rounded-br-[6px] bg-white px-4 py-2.5 text-[15px] text-[#500724] placeholder:text-[#831843]/70 focus:outline-none focus:ring-2 focus:ring-[#FCE7F3] sm:px-5 sm:py-3 sm:text-[16px]"
           />
           <input
             name="notes"
@@ -176,7 +176,7 @@ export function CustomerChatOrder({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Catatan (opsional)"
-            className="w-full max-w-[360px] rounded-[20px] rounded-br-[6px] bg-white/95 px-4 py-2.5 text-[15px] text-[#10231f] placeholder:text-[#4a625c]/70 focus:outline-none focus:ring-2 focus:ring-[#c8f7c5] sm:px-5 sm:py-3 sm:text-[16px]"
+            className="w-full max-w-[360px] rounded-[20px] rounded-br-[6px] bg-white/95 px-4 py-2.5 text-[15px] text-[#500724] placeholder:text-[#831843]/70 focus:outline-none focus:ring-2 focus:ring-[#FCE7F3] sm:px-5 sm:py-3 sm:text-[16px]"
           />
         </div>
 

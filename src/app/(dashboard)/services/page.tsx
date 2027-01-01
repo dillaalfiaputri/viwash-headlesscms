@@ -35,10 +35,10 @@ export default async function ServicesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="space-y-1">
-        <h1 className="text-[32px] font-medium leading-normal text-[#10231f] sm:text-[40px]">
+        <h1 className="text-[32px] font-medium leading-normal text-[#500724] sm:text-[40px]">
           Layanan &amp; harga
         </h1>
-        <p className="text-[17px] text-[#4a625c]">
+        <p className="text-[17px] text-[#831843]">
           Kelola daftar layanan kiloan dan satuan serta perbarui harga.
         </p>
       </div>

@@ -54,6 +54,7 @@ export async function signUpWithEmail(
     };
   }
 
+  const rawFullName = String(formData.get("full_name") ?? "").trim();
   const supabase = await createClient();
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
@@ -62,6 +63,7 @@ export async function signUpWithEmail(
     password: parsed.data.password,
     options: {
       emailRedirectTo: `${appUrl}/auth/callback`,
+      ...(rawFullName ? { data: { full_name: rawFullName } } : {}),
     },
   });
 
@@ -122,4 +124,58 @@ export async function signOut() {
   await supabase.auth.signOut();
   revalidatePath("/", "layout");
   redirect("/login");
+}
+
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<ActionState> {
+  if (!currentPassword || currentPassword.length < 6) {
+    return { success: false, message: "Masukkan kata sandi lama Anda." };
+  }
+  if (!newPassword || newPassword.length < 6) {
+    return {
+      success: false,
+      message: "Kata sandi baru minimal 6 karakter.",
+    };
+  }
+  if (currentPassword === newPassword) {
+    return {
+      success: false,
+      message: "Kata sandi baru harus berbeda dari kata sandi lama.",
+    };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user || !user.email) {
+    return { success: false, message: "Tidak terautentikasi." };
+  }
+
+  // Verifikasi kata sandi lama terlebih dahulu
+  const { error: verifyError } = await supabase.auth.signInWithPassword({
+    email: user.email,
+    password: currentPassword,
+  });
+
+  if (verifyError) {
+    return { success: false, message: "Kata sandi lama salah." };
+  }
+
+  // Langsung perbarui kata sandi
+  const { error: updateError } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+
+  if (updateError) {
+    return {
+      success: false,
+      message: updateError.message || "Gagal mengganti kata sandi.",
+    };
+  }
+
+  return { success: true, message: "Kata sandi berhasil diganti." };
 }

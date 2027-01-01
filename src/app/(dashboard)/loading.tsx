@@ -4,8 +4,8 @@ export default function DashboardLoading() {
       {/* Header skeleton */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-3">
-          <div className="h-9 w-56 rounded-full bg-[#dcebe5]" />
-          <div className="h-11 w-40 rounded-full bg-[#dcebe5]" />
+          <div className="h-9 w-56 rounded-full bg-[#FBCFE8]" />
+          <div className="h-11 w-40 rounded-full bg-[#FBCFE8]" />
         </div>
         <div className="h-10 w-full rounded-full bg-white sm:w-64" />
       </div>
@@ -18,11 +18,11 @@ export default function DashboardLoading() {
             className="flex min-h-[260px] flex-col gap-3 rounded-[16px] bg-white p-4 xl:min-h-[420px]"
           >
             <div className="flex items-center justify-between">
-              <div className="h-6 w-24 rounded-full bg-[#dcebe5]" />
-              <div className="h-6 w-8 rounded-full bg-[#f1f7f4]" />
+              <div className="h-6 w-24 rounded-full bg-[#FBCFE8]" />
+              <div className="h-6 w-8 rounded-full bg-[#FDF2F8]" />
             </div>
-            <div className="h-24 w-full rounded-[12px] bg-[#f1f7f4]" />
-            <div className="h-24 w-full rounded-[12px] bg-[#f1f7f4]" />
+            <div className="h-24 w-full rounded-[12px] bg-[#FDF2F8]" />
+            <div className="h-24 w-full rounded-[12px] bg-[#FDF2F8]" />
           </div>
         ))}
       </div>

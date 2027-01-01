@@ -23,7 +23,7 @@ function SubmitButton({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0f5f52] px-6 py-3.5 text-[18px] font-medium text-white transition-colors hover:bg-[#0c4f44] disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#BE185D] px-6 py-3.5 text-[18px] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -77,7 +77,7 @@ export function AuthPortal({
 
   return (
     <div className="flex w-full flex-col gap-4 rounded-[24px] bg-white p-7 sm:p-10">
-      <h1 className="text-[28px] font-medium leading-normal text-[#10231f] sm:text-[32px]">
+      <h1 className="text-[28px] font-medium leading-normal text-[#500724] sm:text-[32px]">
         {tab === "magic"
           ? "Magic Link viwash"
           : mode === "signin"
@@ -97,27 +97,44 @@ export function AuthPortal({
         type="button"
         onClick={handleGitHubLogin}
         disabled={oauthLoading}
-        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-[#0f5f52]/20 bg-white px-6 py-3.5 text-center text-[17px] font-medium text-[#10231f] transition-colors hover:border-[#0f5f52]/40 hover:bg-[#f1f7f4] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-[#BE185D]/20 bg-white px-6 py-3.5 text-center text-[17px] font-medium text-[#500724] transition-colors hover:border-[#BE185D]/40 hover:bg-[#FDF2F8] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {oauthLoading ? (
-          <Loader2 className="h-5 w-5 animate-spin text-[#0f5f52]" />
+          <Loader2 className="h-5 w-5 animate-spin text-[#BE185D]" />
         ) : (
-          <Github className="h-5 w-5 text-[#10231f]" />
+          <Github className="h-5 w-5 text-[#500724]" />
         )}
         <span>Lanjutkan dengan GitHub</span>
       </button>
 
       <div className="relative py-1">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-[#dcebe5]" />
+          <span className="w-full border-t border-[#FBCFE8]" />
         </div>
         <div className="relative flex justify-center text-xs uppercase tracking-wide">
-          <span className="bg-white px-3 text-[#4a625c]">atau</span>
+          <span className="bg-white px-3 text-[#831843]">atau</span>
         </div>
       </div>
 
       {tab === "password" ? (
         <form action={loginAction} className="flex flex-col gap-4">
+          {mode === "signup" && (
+            <div className="space-y-1.5">
+              <label htmlFor="full_name" className="sr-only">
+                Nama
+              </label>
+              <input
+                id="full_name"
+                name="full_name"
+                type="text"
+                autoComplete="name"
+                placeholder="Nama"
+                required
+                className="w-full rounded-[12px] bg-[#FDF2F8] p-4 text-[18px] text-[#500724] placeholder:text-[#831843] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
+              />
+            </div>
+          )}
+
           <div className="space-y-1.5">
             <label htmlFor="email" className="sr-only">
               Alamat email
@@ -129,7 +146,7 @@ export function AuthPortal({
               autoComplete="email"
               placeholder="Alamat email"
               required
-              className="w-full rounded-[12px] bg-[#f1f7f4] p-4 text-[18px] text-[#10231f] placeholder:text-[#4a625c] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+              className="w-full rounded-[12px] bg-[#FDF2F8] p-4 text-[18px] text-[#500724] placeholder:text-[#831843] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
             />
             {loginState.fieldErrors?.email && (
               <p className="px-1 text-sm text-red-600">
@@ -152,7 +169,7 @@ export function AuthPortal({
                 }
                 placeholder="Kata sandi"
                 required
-                className="w-full rounded-[12px] bg-[#f1f7f4] p-4 pr-12 text-[18px] text-[#10231f] placeholder:text-[#4a625c] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+                className="w-full rounded-[12px] bg-[#FDF2F8] p-4 pr-12 text-[18px] text-[#500724] placeholder:text-[#831843] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
               />
               <button
                 type="button"
@@ -162,7 +179,7 @@ export function AuthPortal({
                     ? "Sembunyikan kata sandi"
                     : "Tampilkan kata sandi"
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2 text-[#4a625c] transition-colors hover:bg-[#dcebe5] hover:text-[#10231f]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2 text-[#831843] transition-colors hover:bg-[#FBCFE8] hover:text-[#500724]"
               >
                 {showPassword ? (
                   <EyeOff className="h-5 w-5" />
@@ -182,12 +199,12 @@ export function AuthPortal({
             <div
               className={`flex items-start gap-2 rounded-[12px] px-4 py-3 text-sm ${
                 loginState.success
-                  ? "bg-[#c8f7c5] text-[#10231f]"
+                  ? "bg-[#FCE7F3] text-[#500724]"
                   : "border border-red-200 bg-red-50 text-red-700"
               }`}
             >
               {loginState.success ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0f5f52]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#BE185D]" />
               ) : (
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               )}
@@ -202,7 +219,7 @@ export function AuthPortal({
           <button
             type="button"
             onClick={() => setTab("magic")}
-            className="w-fit cursor-pointer text-[16px] font-normal text-[#0f5f52] hover:underline"
+            className="w-fit cursor-pointer text-[16px] font-normal text-[#BE185D] hover:underline"
           >
             Atau kirim Magic Link ke email
           </button>
@@ -210,7 +227,7 @@ export function AuthPortal({
           <button
             type="button"
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="w-fit cursor-pointer text-[16px] font-normal text-[#0f5f52] hover:underline"
+            className="w-fit cursor-pointer text-[16px] font-normal text-[#BE185D] hover:underline"
           >
             {mode === "signin"
               ? "Belum punya akun? Daftar sekarang"
@@ -230,7 +247,7 @@ export function AuthPortal({
               autoComplete="email"
               placeholder="Alamat email"
               required
-              className="w-full rounded-[12px] bg-[#f1f7f4] p-4 text-[18px] text-[#10231f] placeholder:text-[#4a625c] focus:outline-none focus:ring-2 focus:ring-[#0f5f52]"
+              className="w-full rounded-[12px] bg-[#FDF2F8] p-4 text-[18px] text-[#500724] placeholder:text-[#831843] focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
             />
             {magicState.fieldErrors?.email && (
               <p className="px-1 text-sm text-red-600">
@@ -243,12 +260,12 @@ export function AuthPortal({
             <div
               className={`flex items-start gap-2 rounded-[12px] px-4 py-3 text-sm ${
                 magicState.success
-                  ? "bg-[#c8f7c5] text-[#10231f]"
+                  ? "bg-[#FCE7F3] text-[#500724]"
                   : "border border-red-200 bg-red-50 text-red-700"
               }`}
             >
               {magicState.success ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0f5f52]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#BE185D]" />
               ) : (
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               )}
@@ -261,7 +278,7 @@ export function AuthPortal({
           <button
             type="button"
             onClick={() => setTab("password")}
-            className="w-fit cursor-pointer text-[16px] font-normal text-[#0f5f52] hover:underline"
+            className="w-fit cursor-pointer text-[16px] font-normal text-[#BE185D] hover:underline"
           >
             Kembali ke masuk dengan kata sandi
           </button>

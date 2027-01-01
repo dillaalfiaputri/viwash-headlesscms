@@ -11,7 +11,7 @@ const gabarito = Gabarito({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0f5f52",
+  themeColor: "#FCE7F3",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

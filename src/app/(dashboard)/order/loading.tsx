@@ -1,6 +1,6 @@
 export default function CustomerOrderLoading() {
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[52px] z-10 flex flex-col overflow-hidden bg-[#0f5f52] md:left-[240px] md:top-0">
+    <div className="fixed inset-x-0 bottom-0 top-[52px] z-10 flex flex-col overflow-hidden bg-[#BE185D] md:left-[240px] md:top-0 md:border-l md:border-white/20 md:bg-[#9D174D]">
       <div className="mx-auto flex h-full w-full max-w-[760px] animate-pulse flex-col justify-between px-4 pb-20 pt-6 sm:px-6 md:justify-center md:pb-8">
         <div className="flex flex-col gap-3.5">
           {/* Bot bubble */}
@@ -29,7 +29,7 @@ export default function CustomerOrderLoading() {
 
         {/* Send button */}
         <div className="flex justify-end pt-4">
-          <div className="h-12 w-full rounded-full bg-[#c8f7c5]/60 sm:w-28" />
+          <div className="h-12 w-full rounded-full bg-[#FCE7F3]/60 sm:w-28" />
         </div>
       </div>
     </div>

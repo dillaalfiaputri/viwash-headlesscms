@@ -18,10 +18,10 @@ export default async function NewOrderPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-6">
       <div className="space-y-1">
-        <h1 className="text-[30px] font-medium leading-normal text-[#10231f] sm:text-[36px]">
+        <h1 className="text-[30px] font-medium leading-normal text-[#500724] sm:text-[36px]">
           Pesanan baru
         </h1>
-        <p className="text-base text-[#4a625c]">
+        <p className="text-base text-[#831843]">
           Lengkapi data pelanggan, pilih layanan, dan masukkan jumlah cucian.
         </p>
       </div>

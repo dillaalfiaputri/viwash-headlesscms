@@ -51,13 +51,13 @@ export function OrderBoardCard({
   }
 
   return (
-    <article className="flex flex-col gap-2.5 rounded-[12px] bg-[#c8f7c5] p-4 text-[#10231f]">
+    <article className="flex flex-col gap-2.5 rounded-[12px] bg-[#FCE7F3] p-4 text-[#500724]">
       <Link href={`/orders/${order.id}`} className="flex flex-col gap-1 group">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs font-medium text-[#0f5f52]">
+          <span className="font-mono text-xs font-medium text-[#BE185D]">
             {order.order_code}
           </span>
-          <span className="text-sm font-medium text-[#0f5f52]">
+          <span className="text-sm font-medium text-[#BE185D]">
             {formatRupiah(order.total_price)}
           </span>
         </div>
@@ -66,11 +66,11 @@ export function OrderBoardCard({
           {customerName}
         </p>
 
-        <p className="text-[15px] font-normal text-[#10231f]/85">
+        <p className="text-[15px] font-normal text-[#500724]/85">
           {qtyText} · {serviceName}
         </p>
 
-        <p className="text-xs text-[#4a625c]">
+        <p className="text-xs text-[#831843]">
           Selesai: {formatDateTime(order.due_at)}
         </p>
       </Link>
@@ -80,7 +80,7 @@ export function OrderBoardCard({
           type="button"
           disabled={isPending}
           onClick={handleAdvance}
-          className="mt-1 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0f5f52] px-3 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-[#0c4f44] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-1 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#BE185D] px-3 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-[#9D174D] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           Tandai: {ORDER_STATUS_LABEL[nextStatus]}

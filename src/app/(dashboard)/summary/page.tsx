@@ -56,55 +56,55 @@ export default async function SummaryPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="space-y-1">
-        <h1 className="text-[32px] font-medium leading-normal text-[#10231f] sm:text-[40px]">
+        <h1 className="text-[32px] font-medium leading-normal text-[#500724] sm:text-[40px]">
           Ringkasan
         </h1>
-        <p className="text-[17px] text-[#4a625c]">
+        <p className="text-[17px] text-[#831843]">
           Total jumlah pesanan dan pendapatan dari seluruh data pesanan.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-[16px] bg-white p-6">
-          <p className="text-sm text-[#4a625c]">Total pesanan</p>
-          <p className="mt-2 text-[36px] font-medium text-[#10231f]">
+          <p className="text-sm text-[#831843]">Total pesanan</p>
+          <p className="mt-2 text-[36px] font-medium text-[#500724]">
             {totalOrders}
           </p>
         </div>
-        <div className="rounded-[16px] bg-[#c8f7c5] p-6">
-          <p className="text-sm text-[#10231f]/80">Total pendapatan</p>
-          <p className="mt-2 text-[32px] font-medium text-[#0f5f52]">
+        <div className="rounded-[16px] bg-[#FCE7F3] p-6">
+          <p className="text-sm text-[#500724]/80">Total pendapatan</p>
+          <p className="mt-2 text-[32px] font-medium text-[#BE185D]">
             {formatRupiah(totalRevenue)}
           </p>
         </div>
         <div className="rounded-[16px] bg-white p-6">
-          <p className="text-sm text-[#4a625c]">Sedang diproses</p>
-          <p className="mt-2 text-[36px] font-medium text-[#10231f]">
+          <p className="text-sm text-[#831843]">Sedang diproses</p>
+          <p className="mt-2 text-[36px] font-medium text-[#500724]">
             {activeCount}
           </p>
         </div>
         <div className="rounded-[16px] bg-white p-6">
-          <p className="text-sm text-[#4a625c]">Selesai</p>
-          <p className="mt-2 text-[36px] font-medium text-[#0f5f52]">
+          <p className="text-sm text-[#831843]">Selesai</p>
+          <p className="mt-2 text-[36px] font-medium text-[#BE185D]">
             {countByStatus.selesai}
           </p>
         </div>
       </div>
 
       <section className="rounded-[16px] bg-white p-6">
-        <h2 className="mb-4 text-[22px] font-medium text-[#10231f]">
+        <h2 className="mb-4 text-[22px] font-medium text-[#500724]">
           Rincian per status
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {(Object.keys(countByStatus) as OrderStatus[]).map((status) => (
             <div
               key={status}
-              className="rounded-[12px] bg-[#f1f7f4] p-4 text-center"
+              className="rounded-[12px] bg-[#FDF2F8] p-4 text-center"
             >
-              <p className="text-sm text-[#4a625c]">
+              <p className="text-sm text-[#831843]">
                 {ORDER_STATUS_LABEL[status]}
               </p>
-              <p className="mt-1 text-[28px] font-medium text-[#0f5f52]">
+              <p className="mt-1 text-[28px] font-medium text-[#BE185D]">
                 {countByStatus[status]}
               </p>
             </div>

@@ -33,17 +33,17 @@ export default async function MyOrdersPage() {
       {user && <RealtimeOrdersListener customerId={user.id} />}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-[32px] font-medium leading-normal text-[#10231f] sm:text-[40px]">
+          <h1 className="text-[32px] font-medium leading-normal text-[#500724] sm:text-[40px]">
             Pesanan saya
           </h1>
-          <p className="text-base text-[#4a625c]">
+          <p className="text-base text-[#831843]">
             Pantau status dan riwayat cucian Anda.
           </p>
         </div>
 
         <Link
           href="/order"
-          className="inline-flex w-fit items-center justify-center rounded-full bg-[#0f5f52] px-6 py-3 text-center text-sm font-medium text-white hover:bg-[#0c4f44]"
+          className="inline-flex w-fit items-center justify-center rounded-full bg-[#BE185D] px-6 py-3 text-center text-sm font-medium text-white hover:bg-[#9D174D]"
         >
           + Pesan cucian
         </Link>
@@ -55,40 +55,40 @@ export default async function MyOrdersPage() {
             <Link
               key={order.id}
               href={`/orders/${order.id}`}
-              className="flex flex-col gap-3 rounded-[16px] bg-white p-5 transition-colors hover:bg-[#dcebe5]/60 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-[16px] bg-white p-5 transition-colors hover:bg-[#FBCFE8]/60 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-medium text-[#0f5f52]">
+                  <span className="font-mono text-sm font-medium text-[#BE185D]">
                     {order.order_code}
                   </span>
-                  <span className="rounded-full bg-[#c8f7c5] px-3 py-0.5 text-xs font-medium text-[#10231f]">
+                  <span className="rounded-full bg-[#FCE7F3] px-3 py-0.5 text-xs font-medium text-[#500724]">
                     {ORDER_STATUS_LABEL[order.status]}
                   </span>
                 </div>
-                <p className="text-[18px] font-medium text-[#10231f]">
+                <p className="text-[18px] font-medium text-[#500724]">
                   {order.service?.name ?? "Layanan"}
                   {order.weight_or_qty != null
                     ? ` · ${order.weight_or_qty} ${order.service?.unit ?? ""}`
                     : " · Belum ditimbang"}
                 </p>
-                <p className="text-xs text-[#4a625c]">
+                <p className="text-xs text-[#831843]">
                   Dibuat: {formatDateTime(order.created_at)}
                 </p>
               </div>
 
               <div className="sm:text-right">
                 {order.status === "menunggu_ditimbang" ? (
-                  <p className="text-sm font-medium text-[#4a625c]">
+                  <p className="text-sm font-medium text-[#831843]">
                     Total menyusul
                   </p>
                 ) : (
-                  <p className="text-[22px] font-medium text-[#0f5f52]">
+                  <p className="text-[22px] font-medium text-[#BE185D]">
                     {formatRupiah(order.total_price)}
                   </p>
                 )}
                 {order.due_at && (
-                  <p className="text-xs text-[#4a625c]">
+                  <p className="text-xs text-[#831843]">
                     Selesai: {formatDateTime(order.due_at)}
                   </p>
                 )}
@@ -98,12 +98,12 @@ export default async function MyOrdersPage() {
         </div>
       ) : (
         <div className="rounded-[16px] bg-white p-10 text-center">
-          <p className="text-base text-[#4a625c]">
+          <p className="text-base text-[#831843]">
             Belum ada pesanan cucian.
           </p>
           <Link
             href="/order"
-            className="mt-4 inline-flex items-center justify-center rounded-full bg-[#0f5f52] px-6 py-3 text-sm font-medium text-white hover:bg-[#0c4f44]"
+            className="mt-4 inline-flex items-center justify-center rounded-full bg-[#BE185D] px-6 py-3 text-sm font-medium text-white hover:bg-[#9D174D]"
           >
             Pesan cucian sekarang
           </Link>

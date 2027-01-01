@@ -73,7 +73,7 @@ export default async function OrderDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href={backHref}
-          className="inline-flex items-center justify-center rounded-full bg-white px-4 py-2 text-center text-sm font-medium text-[#10231f] transition-colors hover:bg-[#dcebe5]"
+          className="inline-flex items-center justify-center rounded-full bg-white px-4 py-2 text-center text-sm font-medium text-[#500724] transition-colors hover:bg-[#FBCFE8]"
         >
           {backLabel}
         </Link>
@@ -94,7 +94,7 @@ export default async function OrderDetailPage({
         </div>
       </div>
 
-      <h1 className="text-[28px] font-medium leading-tight text-[#10231f] sm:text-[38px]">
+      <h1 className="text-[28px] font-medium leading-tight text-[#500724] sm:text-[38px]">
         Pesanan {customerName}
       </h1>
 
@@ -103,7 +103,7 @@ export default async function OrderDetailPage({
         <div className="flex flex-col gap-4 lg:col-span-7">
           {isStaff && order.status === "menunggu_ditimbang" && (
             <div className="rounded-[16px] bg-white p-4 sm:p-5">
-              <p className="mb-3 text-sm font-medium text-[#0f5f52]">
+              <p className="mb-3 text-sm font-medium text-[#BE185D]">
                 Aksi utama: Timbang cucian untuk menghitung total dan
                 memasukkan ke Antri
               </p>
@@ -123,26 +123,26 @@ export default async function OrderDetailPage({
         {/* Details card (right column on desktop) */}
         <section className="grid grid-cols-1 gap-4 rounded-[16px] bg-white p-5 sm:grid-cols-2 sm:p-6 lg:col-span-5 lg:grid-cols-1">
           <div>
-            <p className="text-sm text-[#4a625c]">Nomor pesanan</p>
-            <p className="mt-0.5 font-mono text-base font-medium text-[#10231f]">
+            <p className="text-sm text-[#831843]">Nomor pesanan</p>
+            <p className="mt-0.5 font-mono text-base font-medium text-[#500724]">
               {order.order_code}
             </p>
           </div>
           <div>
-            <p className="text-sm text-[#4a625c]">Total biaya</p>
-            <p className="mt-0.5 text-2xl font-medium text-[#0f5f52]">
+            <p className="text-sm text-[#831843]">Total biaya</p>
+            <p className="mt-0.5 text-2xl font-medium text-[#BE185D]">
               {order.status === "menunggu_ditimbang"
                 ? "Menyusul setelah ditimbang"
                 : formatRupiah(order.total_price)}
             </p>
           </div>
           <div>
-            <p className="text-sm text-[#4a625c]">Nomor HP</p>
-            <p className="mt-0.5 text-base text-[#10231f]">{customerPhone}</p>
+            <p className="text-sm text-[#831843]">Nomor HP</p>
+            <p className="mt-0.5 text-base text-[#500724]">{customerPhone}</p>
           </div>
           <div>
-            <p className="text-sm text-[#4a625c]">Layanan &amp; jumlah</p>
-            <p className="mt-0.5 text-base font-medium text-[#10231f]">
+            <p className="text-sm text-[#831843]">Layanan &amp; jumlah</p>
+            <p className="mt-0.5 text-base font-medium text-[#500724]">
               {order.service?.name ?? "-"} ·{" "}
               {order.weight_or_qty != null
                 ? `${order.weight_or_qty} ${order.service?.unit ?? ""}`
@@ -150,30 +150,30 @@ export default async function OrderDetailPage({
             </p>
           </div>
           <div>
-            <p className="text-sm text-[#4a625c]">Perkiraan selesai</p>
-            <p className="mt-0.5 text-base text-[#10231f]">
+            <p className="text-sm text-[#831843]">Perkiraan selesai</p>
+            <p className="mt-0.5 text-base text-[#500724]">
               {order.due_at ? formatDateTime(order.due_at) : "-"}
             </p>
           </div>
           <div>
-            <p className="text-sm text-[#4a625c]">Dibuat</p>
-            <p className="mt-0.5 text-base text-[#10231f]">
+            <p className="text-sm text-[#831843]">Dibuat</p>
+            <p className="mt-0.5 text-base text-[#500724]">
               {formatDateTime(order.created_at)}
             </p>
           </div>
           {order.notes && (
             <div>
-              <p className="text-sm text-[#4a625c]">Catatan</p>
-              <p className="mt-0.5 text-base text-[#10231f]">{order.notes}</p>
+              <p className="text-sm text-[#831843]">Catatan</p>
+              <p className="mt-0.5 text-base text-[#500724]">{order.notes}</p>
             </div>
           )}
           {order.order_tags && order.order_tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-[#4a625c]">Label:</span>
+              <span className="text-sm text-[#831843]">Label:</span>
               {order.order_tags.map(({ tag }) => (
                 <span
                   key={tag.id}
-                  className="rounded-full bg-[#c8f7c5] px-3 py-1 text-xs font-medium text-[#10231f]"
+                  className="rounded-full bg-[#FCE7F3] px-3 py-1 text-xs font-medium text-[#500724]"
                 >
                   {tag.name}
                 </span>

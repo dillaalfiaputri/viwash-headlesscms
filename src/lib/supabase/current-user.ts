@@ -14,7 +14,7 @@ export const getCurrentUserAndProfile = cache(async () => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, role")
+    .select("full_name, phone, role")
     .eq("id", user.id)
     .single();
 

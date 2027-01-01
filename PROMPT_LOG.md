@@ -34,3 +34,23 @@ Dokumentasi prompt yang digunakan selama pengembangan aplikasi **ViWash** (`http
 
 ### Prompt 9 — Debugging & Perbaikan Build
 > Diagnosis error `Runtime TypeError: Cannot set property message of [object Object] which has only a getter` pada `proxy.ts` saat menjalankan Next.js, perbaiki validasi environment variable di `getPublicEnv()`, dan perbaiki error TypeScript saat `npm run build` di `new-order-form.tsx`, `edit-order-form.tsx`, serta `status-badge.tsx`.
+
+### Prompt 10 — Tema Sakura Light Mode, Navigasi Mobile & Dekorasi Identitas Laundry
+> Seragamkan seluruh aplikasi ke tema Sakura Light Mode (`#FCE7F3`, `#BE185D`, `#500724`, `#FDF2F8`, `#FBCFE8`), ubah navigasi mobile menjadi floating bottom tab bar, jadikan halaman `/order` penuh satu layar (`100dvh`) dengan batas pemisah di desktop, tambahkan skeleton loading per halaman, tombol Salin bon, serta dekorasi identitas laundry (gelembung sabun mengapung, gelombang air di beranda, ikon tahapan cucian, dan kilau logo).
+
+---
+
+## Penjelasan Teknis Cara Kerja Dekorasi & Animasi
+
+1. **Gelembung Sabun Mengapung (`src/components/ui/soap-bubbles.tsx` & `src/app/globals.css`)**
+   - Menggunakan 10 elemen `<span>` statis yang diposisikan absolut di belakang konten (`pointer-events-none`, `z-0`, konten di `z-10`).
+   - Digerakkan murni oleh CSS `@keyframes viwash-bubble-float` memakai `transform: translate3d()` dan `opacity` sehingga diproses langsung oleh **GPU** tanpa *JavaScript loop* dan tanpa memicu *layout reflow*.
+   - Setiap gelembung memakai CSS custom properties (`--duration`, `--delay`, `--drift`) agar ritme naik, memudar, dan muncul kembalinya terasa natural.
+   - Mendukung aksesibilitas `@media (prefers-reduced-motion: reduce)` sehingga animasi otomatis berhenti pada perangkat yang menonaktifkan animasi.
+
+2. **Gelombang Air Lembut di Beranda (`src/app/page.tsx`)**
+   - Menggunakan satu elemen `<svg>` inline ringan (`aria-hidden="true"`, `pointer-events-none`) dengan kurva Bézier (`<path>`) yang menempel di bagian bawah hero untuk memberi nuansa air cucian tanpa memuat file gambar eksternal.
+
+3. **Ikon Identitas Laundry & Tahapan (`src/app/page.tsx`, `src/app/(dashboard)/dashboard/page.tsx`, `src/app/icon.svg`)**
+   - Menggunakan ikon vektor ringan dari `lucide-react` (`Sparkles` untuk kilau bersih pada logo & *empty state*, `Clock` untuk Antri, `Waves` untuk Dicuci, `Sparkles` untuk Disetrika, `PackageCheck` untuk Siap Diambil).
+   - Favicon (`src/app/icon.svg`) dan warna tab browser (`viewport.themeColor` di `src/app/layout.tsx`) memakai palet Sakura Light agar menyatu dengan tema aplikasi.

@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: 147 23% 96%;
-  --foreground: 167 37% 10%;
+  --background: 327 73% 97%;
+  --foreground: 336 84% 17%;
   --card: 0 0% 100%;
-  --card-foreground: 167 37% 10%;
-  --primary: 170 73% 22%;
+  --card-foreground: 336 84% 17%;
+  --primary: 335 78% 42%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 156 26% 89%;
-  --secondary-foreground: 167 37% 10%;
-  --muted: 156 26% 89%;
-  --muted-foreground: 165 14% 34%;
-  --accent: 116 74% 87%;
-  --accent-foreground: 167 37% 10%;
+  --secondary: 326 85% 90%;
+  --secondary-foreground: 336 84% 17%;
+  --muted: 326 85% 90%;
+  --muted-foreground: 335 69% 30%;
+  --accent: 326 78% 95%;
+  --accent-foreground: 336 84% 17%;
   --destructive: 0 84% 55%;
   --destructive-foreground: 0 0% 100%;
-  --border: 158 20% 84%;
-  --ring: 170 73% 22%;
+  --border: 326 85% 90%;
+  --ring: 335 78% 42%;
   --radius: 1rem;
 }
 
@@ -39,17 +39,46 @@
   --color-border: hsl(var(--border));
   --color-ring: hsl(var(--ring));
 
-  --color-viwash-teal: #0f5f52;
-  --color-viwash-teal-dark: #0c4f44;
-  --color-viwash-mint: #c8f7c5;
-  --color-viwash-surface: #f1f7f4;
-  --color-viwash-chat: #dcebe5;
-  --color-viwash-ink: #10231f;
-  --color-viwash-muted: #4a625c;
+  --color-viwash-teal: #BE185D;
+  --color-viwash-teal-dark: #9D174D;
+  --color-viwash-mint: #FCE7F3;
+  --color-viwash-surface: #FDF2F8;
+  --color-viwash-chat: #FBCFE8;
+  --color-viwash-ink: #500724;
+  --color-viwash-muted: #831843;
 }
 
 body {
-  background-color: #f1f7f4;
-  color: #10231f;
+  background-color: #FDF2F8;
+  color: #500724;
   font-family: var(--font-gabarito), "Gabarito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes viwash-bubble-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift, 16px), -105vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.viwash-bubble {
+  animation: viwash-bubble-float var(--duration, 12s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viwash-bubble {
+    animation: none;
+    opacity: 0.2;
+  }
 }

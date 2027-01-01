@@ -82,7 +82,7 @@ export function OrderStatusHistory({
   return (
     <div className="flex flex-col gap-5">
       {/* Status bubble history card with timestamps */}
-      <div className="flex w-full flex-col gap-3 rounded-[16px] bg-[#dcebe5] p-4 sm:p-6">
+      <div className="flex w-full flex-col gap-3 rounded-[16px] bg-[#FBCFE8] p-4 sm:p-6">
         {completedStatuses.map((status, idx) => {
           const isFirst = idx === 0;
           const isLast = idx === completedStatuses.length - 1;
@@ -96,11 +96,11 @@ export function OrderStatusHistory({
 
           return (
             <div key={status} className="flex w-full flex-col items-start gap-1">
-              <div className="rounded-[18px] bg-white px-4 py-2.5 text-[16px] text-[#10231f] sm:text-[18px]">
+              <div className="rounded-[18px] bg-white px-4 py-2.5 text-[16px] text-[#500724] sm:text-[18px]">
                 {STATUS_HISTORY_TEXT[status]}
               </div>
               {timeLabel && (
-                <span className="px-2 text-xs text-[#4a625c]">
+                <span className="px-2 text-xs text-[#831843]">
                   {timeLabel}
                 </span>
               )}
@@ -109,14 +109,14 @@ export function OrderStatusHistory({
         })}
 
         {remainingStatuses.length > 0 ? (
-          <p className="pt-1 text-[14px] text-[#4a625c] sm:text-[16px]">
+          <p className="pt-1 text-[14px] text-[#831843] sm:text-[16px]">
             Berikutnya:{" "}
             {remainingStatuses
               .map((s) => ORDER_STATUS_LABEL[s].toLowerCase())
               .join(", lalu ")}
           </p>
         ) : (
-          <p className="pt-1 text-[14px] text-[#4a625c] sm:text-[16px]">
+          <p className="pt-1 text-[14px] text-[#831843] sm:text-[16px]">
             Semua tahapan sudah selesai.
           </p>
         )}
@@ -130,7 +130,7 @@ export function OrderStatusHistory({
               type="button"
               disabled={isPending}
               onClick={() => handleChange(nextStatus)}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0f5f52] px-6 py-3.5 text-center text-[17px] font-medium text-white transition-colors hover:bg-[#0c4f44] disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#BE185D] px-6 py-3.5 text-center text-[17px] font-medium text-white transition-colors hover:bg-[#9D174D] disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
             >
               {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
               Tandai: {ORDER_STATUS_LABEL[nextStatus]}
@@ -138,7 +138,7 @@ export function OrderStatusHistory({
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="w-full text-sm text-[#4a625c] sm:w-auto">
+            <span className="w-full text-sm text-[#831843] sm:w-auto">
               Ubah status lain:
             </span>
             {selectableStatuses.map((status) => {
@@ -151,8 +151,8 @@ export function OrderStatusHistory({
                   onClick={() => handleChange(status)}
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-center text-sm transition-colors disabled:cursor-default ${
                     active
-                      ? "bg-[#c8f7c5] font-medium text-[#10231f]"
-                      : "bg-white text-[#4a625c] hover:bg-[#dcebe5] hover:text-[#10231f]"
+                      ? "bg-[#FCE7F3] font-medium text-[#500724]"
+                      : "bg-white text-[#831843] hover:bg-[#FBCFE8] hover:text-[#500724]"
                   }`}
                 >
                   {ORDER_STATUS_LABEL[status]}

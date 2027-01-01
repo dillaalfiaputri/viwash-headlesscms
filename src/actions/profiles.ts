@@ -53,3 +53,49 @@ export async function updateUserRole(
     message: `Peran berhasil diubah menjadi ${nextRole}.`,
   };
 }
+
+export async function updateOwnProfile(
+  fullName: string,
+  phone: string
+): Promise<ActionState> {
+  const trimmedName = fullName.trim();
+  const trimmedPhone = phone.trim();
+
+  if (trimmedName.length < 2 || trimmedName.length > 100) {
+    return {
+      success: false,
+      message: "Nama harus antara 2 sampai 100 karakter.",
+    };
+  }
+
+  if (trimmedPhone.length > 30) {
+    return {
+      success: false,
+      message: "Nomor HP maksimal 30 karakter.",
+    };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { success: false, message: "Tidak terautentikasi." };
+  }
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      full_name: trimmedName,
+      phone: trimmedPhone || null,
+    })
+    .eq("id", user.id);
+
+  if (error) {
+    return { success: false, message: "Gagal memperbarui profil." };
+  }
+
+  revalidatePath("/", "layout");
+  return { success: true, message: "Profil berhasil diperbarui." };
+}
