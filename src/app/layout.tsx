@@ -17,10 +17,44 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const appUrl =
+  process.env.NEXT_PUBLIC_APP_URL || "https://viwash-headlesscms.vercel.app";
+
 export const metadata: Metadata = {
-  title: "viwash — Sistem Manajemen Laundry",
+  metadataBase: new URL(appUrl),
+  title: {
+    default: "viwash — Urus cucian semudah balas chat",
+    template: "%s",
+  },
   description:
-    "Pesanan kiloan atau satuan, estimasi biaya, dan status dalam satu tempat.",
+    "Pesan laundry kiloan atau satuan, cek estimasi biaya, dan pantau status cucian secara real-time dalam satu tempat.",
+  keywords: [
+    "viwash",
+    "laundry",
+    "manajemen laundry",
+    "laundry kiloan",
+    "laundry satuan",
+    "status cucian",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: appUrl,
+    siteName: "viwash",
+    title: "viwash — Urus cucian semudah balas chat",
+    description:
+      "Pesan laundry kiloan atau satuan, cek estimasi biaya, dan pantau status cucian secara real-time dalam satu tempat.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "viwash — Urus cucian semudah balas chat",
+    description:
+      "Pesan laundry kiloan atau satuan, cek estimasi biaya, dan pantau status cucian dalam satu tempat.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
