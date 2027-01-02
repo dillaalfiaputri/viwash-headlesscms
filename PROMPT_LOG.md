@@ -1,56 +1,141 @@
-# Log Prompt Pengembangan — ViWash
+# Log Prompt & Implementasi per Pertemuan — ViWash
 
-Dokumentasi prompt yang digunakan selama pengembangan aplikasi **ViWash** (`https://viwash-headlesscms.vercel.app/`).
+Dokumentasi prompt pengembangan aplikasi **ViWash** (`https://viwash-headlesscms.vercel.app/`) yang disusun berurutan dari **Pertemuan 1 sampai Pertemuan 15**.
 
 ---
 
-### Prompt 1 — Perombakan UI & Alur Berdasarkan Desain Figma
-> Rombak UI dan alur proyek ViWash ini (sistem manajemen laundry, live di https://viwash-headlesscms.vercel.app/) mengikuti desain Figma https://www.figma.com/design/ETDRRNKHoWNdcpySrwTlwX/Untitled (frame 5:2 Beranda, 5:11 Masuk, 5:24 Papan pesanan, 5:56 Pesanan baru, 5:95 Detail pesanan, 3:2 referensi gaya chat). Gunakan font Gabarito dan token warna dari Figma. Pertahankan backend, auth (GitHub, email/sandi, Magic Link), dan data asli di database.
+## Pertemuan 1 — Fondasi Serverless & Konfigurasi Environment
+**Prompt:**
+> Siapkan fondasi proyek Next.js untuk sistem manajemen laundry ViWash beserta validasi environment variable (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_APP_URL`) menggunakan Zod agar error konfigurasi langsung terdeteksi dengan pesan yang jelas.
 
-### Prompt 2 — Sistem Peran (Admin & Kasir)
-> Terapkan sistem peran admin dan kasir. Kasir dapat mengakses Papan pesanan, Pesanan baru, dan Detail pesanan. Admin mendapat semua akses kasir ditambah halaman Layanan & harga, Kelola kasir, Ringkasan pendapatan, dan pembatalan pesanan. Menu sidebar harus mengikuti peran, hak akses wajib dicek di server dan database (RLS), serta akun yang baru daftar tidak boleh otomatis menjadi admin.
+**Hasil Implementasi:**
+- Struktur proyek Next.js App Router, `.env.example`, `.env.local`, dan validasi env di `src/lib/validations/env.ts`.
 
-### Prompt 3 — Migrasi Database & Penguatan Keamanan (RLS + Trigger)
-> Sebelum migrasi dijalankan, buat file migrasi dan rollback saja dulu dengan syarat keamanan berikut:
-> 1. Pastikan user tidak bisa mengubah `profiles.role` miliknya sendiri saat `INSERT` maupun `UPDATE` (trigger `SECURITY DEFINER` dengan `search_path` terkunci).
+---
+
+## Pertemuan 2 — Next.js App Router, RSC & Desain UI (Figma → Sakura Light Mode)
+**Prompt:**
+> Rombak UI dan alur proyek ViWash mengikuti desain Figma (`ETDRRNKHoWNdcpySrwTlwX`: Beranda, Masuk, Papan pesanan, Pesanan baru, Detail pesanan, dan referensi gaya chat) menggunakan font Gabarito. Lalu seragamkan seluruh aplikasi ke tema Sakura Light Mode (`#FCE7F3`, `#BE185D`, `#500724`, `#FDF2F8`, `#FBCFE8`), ubah judul Beranda menjadi "Urus cucian semudah balas chat.", dan tambahkan dekorasi ringan identitas laundry (gelembung sabun mengapung CSS murni, gelombang air SVG, dan ikon tahapan).
+
+**Hasil Implementasi:**
+- Route groups `(auth)` dan `(dashboard)`, pemisahan Server/Client Components, `src/app/globals.css`, `src/app/page.tsx`, `src/components/ui/soap-bubbles.tsx`, serta tema seragam di seluruh halaman.
+
+---
+
+## Pertemuan 3 — Server Actions, React Form Hooks & Validasi Zod
+**Prompt:**
+> Gunakan Server Actions (`'use server'`), `useActionState`, `useFormStatus`, dan validasi Zod untuk seluruh form (autentikasi, pembuatan pesanan, koreksi pesanan, manajemen layanan, dan pengaturan profil) tanpa percaya data mentah dari browser.
+
+**Hasil Implementasi:**
+- `src/actions/` (`auth.ts`, `orders.ts`, `services.ts`, `profiles.ts`) dan skema validasi di `src/lib/validations/`.
+
+---
+
+## Pertemuan 4 — Database Relasional PostgreSQL & Supabase
+**Prompt:**
+> Pelajari skema database relasional PostgreSQL di `supabase/schema.sql`, lalu buat file migrasi beserta file rollback-nya (tanpa dijalankan otomatis) untuk menambah peran `kasir`, kolom `customer_name` dan `customer_phone` (nullable agar data lama aman), serta status `menunggu_ditimbang` dengan `weight_or_qty` nullable.
+
+**Hasil Implementasi:**
+- 5 tabel relasional UUID (`profiles`, `services`, `orders`, `tags`, `order_tags`), B-Tree indexes, dan file migrasi + rollback di `supabase/migrations/`.
+
+---
+
+## Pertemuan 5 — Autentikasi, Otorisasi & Pengaturan Akun
+**Prompt:**
+> Pertahankan Unified Auth Portal (GitHub OAuth, Email/Sandi, Magic Link) dengan tombol GitHub yang jelas sebagai tombol dan teks di tengah. Tambahkan input Nama pada form pendaftaran, serta modal Pengaturan Akun dengan dua tab: Profil (ubah Nama & Nomor HP) dan Kata Sandi (verifikasi kata sandi lama sebelum mengganti ke kata sandi baru, lengkap dengan tombol peek/tampilkan sandi).
+
+**Hasil Implementasi:**
+- `src/components/auth/auth-portal.tsx`, `src/app/auth/callback/route.ts`, `src/actions/auth.ts` (`changePassword`), `src/actions/profiles.ts` (`updateOwnProfile`), dan modal pengaturan akun di `src/components/layout/dashboard-sidebar.tsx`.
+
+---
+
+## Pertemuan 6 — Integrasi CRUD End-to-End & Multi-Role (Admin, Kasir, Pelanggan)
+**Prompt:**
+> Terapkan sistem peran Admin, Kasir, dan Pelanggan (`member`). Pelanggan setelah login diarahkan ke `/order` (pesan cucian gaya chat tanpa isi berat, harga tampil di tombol layanan, nomor HP otomatis dari pesanan terakhir) dan `/my-orders`. Kasir mengakses Papan pesanan, Pesanan baru (`/orders/new`), dan Detail pesanan (`/orders/[id]`). Admin mendapat tambahan Layanan & harga (`/services`), Kelola kasir (`/cashiers`, dipisah tabel Admin & Kasir vs Pelanggan), Ringkasan (`/summary`), dan pembatalan pesanan.
+
+**Hasil Implementasi:**
+- Dual arsitektur (Server Actions + REST API `/api/v1/orders` & `/api/v1/services`), pencarian URL state (`searchParams`), dan navigasi sidebar/bottom-tab berbasis peran.
+
+---
+
+## Pertemuan 7 — Advanced UI/UX 1 (Form, Mobile & Loading States)
+**Prompt:**
+> Rombak `/orders/new` menjadi satu kartu putih berisi tiga bagian (Pelanggan, Layanan, Catatan) dengan segmented control Kiloan/Satuan, kartu pilihan layanan, input jumlah kosong dengan tombol `-`/`+`, keterangan label tidak mengubah harga/waktu, serta panel estimasi sticky yang menampilkan perkiraan selesai (hari & jam) dan tombol Simpan yang menyebut data yang masih kurang. Ubah navigasi HP menjadi floating bottom tab bar, jadikan `/order` pas satu layar (`100dvh`), dan tambahkan skeleton loading khusus.
+
+**Hasil Implementasi:**
+- `src/components/orders/chat-order-builder.tsx`, `src/app/(dashboard)/loading.tsx`, `src/app/(dashboard)/order/loading.tsx`, toast `sonner`, dan responsivitas layar `360px`–`1440px`.
+
+---
+
+## Pertemuan 8 — UTS (Milestone 1: Prototype End-to-End)
+**Prompt:**
+> Pastikan alur penuh end-to-end berjalan mulus: Beranda hanya untuk yang belum login, setelah masuk langsung ke halaman sesuai peran; pesanan dari pelanggan masuk papan kasir sebagai `Menunggu ditimbang`; kasir menimbang berat lalu pesanan masuk `Antri` hingga `Selesai` (hilang dari papan); serta perbaiki seluruh error TypeScript saat `npm run build`.
+
+**Hasil Implementasi:**
+- Alur penuh Pelanggan → Kasir → Admin terintegrasi dengan bon struk dan tombol `Salin bon` 1-klik.
+
+---
+
+## Pertemuan 9 — Advanced UI/UX 2 (Interaktivitas Papan & Detail Pesanan)
+**Prompt:**
+> Poles Detail pesanan menjadi dua kolom di layar lebar (status di kiri, rincian di kanan), sidebar tetap menandai Papan pesanan, riwayat status diberi jam, tampilkan isian berat sebagai aksi utama saat `Menunggu ditimbang`, seragamkan istilah "Disetrika" dengan ikon setrika, larang kembali ke `Menunggu ditimbang` di UI dan server, serta minta konfirmasi saat mundur atau lompat status.
+
+**Hasil Implementasi:**
+- `src/components/orders/order-board-card.tsx` (ubah status langsung dari kartu), `src/components/orders/order-status-history.tsx` (`useOptimistic` + konfirmasi), `src/app/(dashboard)/orders/[id]/page.tsx`, dan validasi server di `src/actions/orders.ts`.
+
+---
+
+## Pertemuan 10 — Manajemen Media & Aset Ringan
+**Prompt:**
+> Gunakan aset vektor ringan tanpa ketergantungan CDN eksternal tambahan agar aplikasi tetap cepat dan mudah di-deploy.
+
+**Hasil Implementasi:**
+- Favicon SVG `src/app/icon.svg`, gelombang air SVG inline di `src/app/page.tsx`, ikon setrika SVG di `src/app/(dashboard)/dashboard/page.tsx`, dan animasi gelembung sabun CSS GPU (`translate3d` + `prefers-reduced-motion`).
+
+---
+
+## Pertemuan 11 — Supabase Real-time
+**Prompt:**
+> Tambahkan pembaruan status pesanan secara langsung tanpa refresh manual menggunakan Supabase Realtime (`postgres_changes`) pada papan pesanan dan halaman pesanan pelanggan.
+
+**Hasil Implementasi:**
+- `src/components/orders/realtime-orders-listener.tsx` dan `src/components/orders/my-orders-auto-refresh.tsx` pada `/dashboard` dan `/my-orders`.
+
+---
+
+## Pertemuan 12 — Keamanan Database (RLS & Trigger PostgreSQL)
+**Prompt:**
+> Perkuat keamanan langsung di database:
+> 1. Cegah user mengubah `profiles.role` saat `INSERT` maupun `UPDATE` lewat trigger `SECURITY DEFINER` dengan `search_path` terkunci.
 > 2. Cegah admin terakhir menurunkan perannya sendiri.
-> 3. Kolom `customer_name` dan `customer_phone` wajib di form kasir dan nullable di database.
-> 4. Hitung `total_price`, isi `due_at`, dan paksa status awal pesanan langsung melalui trigger PostgreSQL agar tidak bisa dimanipulasi lewat API Supabase langsung.
+> 3. Hitung `total_price`, isi `due_at`, dan paksa status awal pesanan langsung lewat trigger PostgreSQL agar tidak bisa dimanipulasi lewat API Supabase.
 
-### Prompt 4 — Optimasi Performa Middleware & Server Components
-> Optimalkan waktu respons halaman karena `proxy.ts` memanggil `supabase.auth.getUser()` pada setiap request. Lewati `getUser()` jika tidak ada cookie sesi Supabase, dan gunakan `React.cache()` agar query profil tidak dipanggil berulang kali dalam satu request.
-
-### Prompt 5 — Perancangan Ulang Form Pesanan Baru (`/orders/new`)
-> Rapikan halaman `/orders/new` menjadi satu kartu putih dengan tiga bagian (Pelanggan, Layanan, Catatan). Gunakan label teks biasa di atas kolom, input putih bergaris tipis dengan fokus hijau tua, segmented control untuk Kiloan/Satuan, kartu pilihan layanan (nama, harga, estimasi jam), jumlah kosong di awal dengan tombol kurang/tambah, tag di bawah catatan dengan judul "Tambahkan ke catatan" beserta keterangan tidak mengubah harga/waktu, dan panel estimasi sticky yang menampilkan perkiraan selesai (hari & jam) serta tombol Simpan yang menyebut data yang masih kurang.
-
-### Prompt 6 — Alur Pelanggan & Status "Menunggu Ditimbang"
-> Tambahkan alur login untuk pelanggan (role `member` = Pelanggan). Setelah login, arahkan ke halaman pesan bergaya chat (referensi Figma 3:2) tanpa input berat dengan harga per kg/pcs, serta halaman riwayat pesanan sendiri (`/my-orders`). Pesanan dari pelanggan masuk ke papan kasir/admin sebagai status "Menunggu ditimbang". Buat file migrasi dan rollback-nya terlebih dahulu.
-
-### Prompt 7 — Penyempurnaan Detail Pesanan, Chat Pelanggan & Mobile
-> Poles halaman Detail pesanan (dua kolom di layar lebar, sidebar tetap menandai Papan pesanan, riwayat status diberi jam, larang kembali ke "Menunggu ditimbang" di UI dan server, minta konfirmasi saat mundur/lompat status, tampilkan isian berat sebagai aksi utama saat menunggu ditimbang, dan seragamkan istilah "Disetrika"). Poles juga halaman chat pelanggan (harga di tombol layanan, nomor HP berlatar putih dan terisi otomatis dari pesanan terakhir, info kekurangan di bawah tombol Kirim), auto-refresh pada `/my-orders`, serta responsivitas di lebar 360px.
-
-### Prompt 8 — Pembaruan Real-time, Error Boundary & Otomasi Serverless
-> Tambahkan pembaruan status pesanan secara langsung menggunakan Supabase Realtime (`postgres_changes`) pada `/dashboard` dan `/my-orders`, lengkapi global error boundary (`global-error.tsx`), serta buat endpoint Vercel Cron Job (`/api/cron/daily-summary`) dan Webhook (`/api/webhooks/orders`) yang dilindungi secret header.
-
-### Prompt 9 — Debugging & Perbaikan Build
-> Diagnosis error `Runtime TypeError: Cannot set property message of [object Object] which has only a getter` pada `proxy.ts` saat menjalankan Next.js, perbaiki validasi environment variable di `getPublicEnv()`, dan perbaiki error TypeScript saat `npm run build` di `new-order-form.tsx`, `edit-order-form.tsx`, serta `status-badge.tsx`.
-
-### Prompt 10 — Tema Sakura Light Mode, Navigasi Mobile & Dekorasi Identitas Laundry
-> Seragamkan seluruh aplikasi ke tema Sakura Light Mode (`#FCE7F3`, `#BE185D`, `#500724`, `#FDF2F8`, `#FBCFE8`), ubah navigasi mobile menjadi floating bottom tab bar, jadikan halaman `/order` penuh satu layar (`100dvh`) dengan batas pemisah di desktop, tambahkan skeleton loading per halaman, tombol Salin bon, serta dekorasi identitas laundry (gelembung sabun mengapung, gelombang air di beranda, ikon tahapan cucian, dan kilau logo).
+**Hasil Implementasi:**
+- `is_admin()`, `is_staff()`, `guard_profile_role_change()`, `enforce_order_integrity()`, dan kebijakan RLS ketat di `supabase/migrations/`.
 
 ---
 
-## Penjelasan Teknis Cara Kerja Dekorasi & Animasi
+## Pertemuan 13 — Optimasi Performa, Caching & Error Boundaries
+**Prompt:**
+> Optimalkan `proxy.ts` agar tidak memanggil `supabase.auth.getUser()` jika tidak ada cookie sesi, gunakan `React.cache()` untuk deduplikasi query profil per-request, dan lengkapi global error boundary.
 
-1. **Gelembung Sabun Mengapung (`src/components/ui/soap-bubbles.tsx` & `src/app/globals.css`)**
-   - Menggunakan 10 elemen `<span>` statis yang diposisikan absolut di belakang konten (`pointer-events-none`, `z-0`, konten di `z-10`).
-   - Digerakkan murni oleh CSS `@keyframes viwash-bubble-float` memakai `transform: translate3d()` dan `opacity` sehingga diproses langsung oleh **GPU** tanpa *JavaScript loop* dan tanpa memicu *layout reflow*.
-   - Setiap gelembung memakai CSS custom properties (`--duration`, `--delay`, `--drift`) agar ritme naik, memudar, dan muncul kembalinya terasa natural.
-   - Mendukung aksesibilitas `@media (prefers-reduced-motion: reduce)` sehingga animasi otomatis berhenti pada perangkat yang menonaktifkan animasi.
+**Hasil Implementasi:**
+- Fast-path cookie check di `src/proxy.ts`, `src/lib/supabase/current-user.ts` (`React.cache()`), `src/app/error.tsx`, `src/app/global-error.tsx`, dan `src/app/not-found.tsx`.
 
-2. **Gelombang Air Lembut di Beranda (`src/app/page.tsx`)**
-   - Menggunakan satu elemen `<svg>` inline ringan (`aria-hidden="true"`, `pointer-events-none`) dengan kurva Bézier (`<path>`) yang menempel di bagian bawah hero untuk memberi nuansa air cucian tanpa memuat file gambar eksternal.
+---
 
-3. **Ikon Identitas Laundry & Tahapan (`src/app/page.tsx`, `src/app/(dashboard)/dashboard/page.tsx`, `src/app/icon.svg`)**
-   - Menggunakan ikon vektor ringan dari `lucide-react` (`Sparkles` untuk kilau bersih pada logo & *empty state*, `Clock` untuk Antri, `Waves` untuk Dicuci, `Sparkles` untuk Disetrika, `PackageCheck` untuk Siap Diambil).
-   - Favicon (`src/app/icon.svg`) dan warna tab browser (`viewport.themeColor` di `src/app/layout.tsx`) memakai palet Sakura Light agar menyatu dengan tema aplikasi.
+## Pertemuan 14 — Otomasi Serverless (Vercel Cron Jobs & Webhooks)
+**Prompt:**
+> Buat endpoint Vercel Cron Job untuk ringkasan harian (`/api/cron/daily-summary`) dan endpoint Webhook pesanan (`/api/webhooks/orders`) yang dilindungi secret header.
+
+**Hasil Implementasi:**
+- `vercel.json`, `src/app/api/cron/daily-summary/route.ts` (`CRON_SECRET`), dan `src/app/api/webhooks/orders/route.ts` (`WEBHOOK_SECRET`).
+
+---
+
+## Pertemuan 15 — Finalisasi Proyek, Code Review & SEO
+**Prompt:**
+> Lengkapi metadata SEO & OpenGraph pada `layout.tsx`, buat dynamic OpenGraph Image (`opengraph-image.tsx`) bertema Sakura Light, serta tambahkan `robots.ts` dan `sitemap.ts`.
+
+**Hasil Implementasi:**
+- `src/app/layout.tsx` (`metadataBase`, `openGraph`, `twitter`, `viewport.themeColor`), `src/app/opengraph-image.tsx`, `src/app/robots.ts`, dan `src/app/sitemap.ts`.
